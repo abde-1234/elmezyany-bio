@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المزياني بيو | العسل الحر وزيت الأركان والمنتجات الطبيعية المغربية</title>
+    <meta
+      name="description"
+      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الأركان وزيت الزيتون والتمور، واطلب منتجاتك مباشرة عبر واتساب."
+    />
+    <meta property="og:title" content="المزياني بيو | العسل الحر وزيت الأركان والمنتجات الطبيعية المغربية" />
+    <meta
+      property="og:description"
+      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الأركان وزيت الزيتون والتمور، واطلب منتجاتك مباشرة عبر واتساب."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/images/brand-logo.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#102A16" />
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
+
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <!-- Right in RTL: Shopping Cart Trigger -->
+        <button
+          type="button"
+          class="icon-btn cart-trigger"
+          id="cart-toggle-btn"
+          aria-label="فتح سلة التسوق"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg class="icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.48 1.2h9.6a1.5 1.5 0 0 0 1.45-1.12l1.52-6.13H6.2" />
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Center: ELMEZYANY BIO Logo Lockup -->
+        <a href="#hero" class="brand-lockup" aria-label="المزياني بيو - الرئيسية">
+          <div class="brand-en-row" dir="ltr">
+            <svg class="brand-leaf" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+              <path d="M26 17C19 16 12 13 6 6C12 4 20 7 26 17Z" fill="url(#leafGradL)" />
+              <path d="M18 16C12 17 6 15 2 11C7 10 13 11 18 16Z" fill="#4BAE43" opacity="0.85" />
+              <defs>
+                <linearGradient id="leafGradL" x1="6" y1="6" x2="26" y2="17" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7EE05A" />
+                  <stop offset="1" stop-color="#287D2F" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="brand-en-gold">ELMEZYANY</span>
+            <span class="brand-en-green">BIO</span>
+            <svg class="brand-leaf brand-leaf-flip" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+              <path d="M26 17C19 16 12 13 6 6C12 4 20 7 26 17Z" fill="url(#leafGradR)" />
+              <path d="M18 16C12 17 6 15 2 11C7 10 13 11 18 16Z" fill="#4BAE43" opacity="0.85" />
+              <defs>
+                <linearGradient id="leafGradR" x1="6" y1="6" x2="26" y2="17" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7EE05A" />
+                  <stop offset="1" stop-color="#287D2F" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-ar-sub">المزياني بيو</span>
+        </a>
+
+        <!-- Desktop Inline Navigation -->
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="#hero" class="nav-link">الرئيسية</a>
+          <a href="#products" class="nav-link">منتجاتنا</a>
+          <a href="#about" class="nav-link">من نحن</a>
+          <a href="#order" class="nav-link">اطلب الآن</a>
+          <a href="#contact" class="nav-link">تواصل معنا</a>
+        </nav>
+
+        <!-- Left in RTL: Golden Hamburger Menu -->
+        <button
+          type="button"
+          class="icon-btn menu-trigger"
+          id="menu-toggle-btn"
+          aria-label="فتح القائمة"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <svg class="icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6.5" x2="20" y2="6.5" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17.5" x2="20" y2="17.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Slide-down Navigation -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="القائمة الرئيسية" hidden>
+        <a href="#hero" class="mobile-nav-link">الرئيسية</a>
+        <a href="#products" class="mobile-nav-link">منتجاتنا</a>
+        <a href="#about" class="mobile-nav-link">من نحن</a>
+        <a href="#order" class="mobile-nav-link">اطلب الآن</a>
+        <a href="#contact" class="mobile-nav-link">تواصل معنا</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= HERO SECTION ================= -->
+      <section class="hero-section" id="hero" aria-label="الواجهة الرئيسية">
+        <div class="hero-backdrop">
+          <img
+            src="./assets/images/hero-scene.webp"
+            alt="صاحب متجر المزياني بيو مع منتجات العسل الحر وزيت الزيتون وزيت الأركان والتمور أمام قصبة مغربية"
+            class="hero-scene-img"
+            width="1200"
+            height="900"
+            fetchpriority="high"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-container">
+          <div class="hero-content">
+            <div class="hero-crown-mark" aria-hidden="true">
+              <svg class="crown-svg" viewBox="0 0 36 24" fill="none">
+                <path
+                  d="M3 19L6 6L13 12L18 3L23 12L30 6L33 19H3Z"
+                  fill="url(#crownGold)"
+                  stroke="#FFF3D8"
+                  stroke-width="0.7"
+                  stroke-linejoin="round"
+                />
+                <rect x="4" y="20" width="28" height="2.4" rx="1.2" fill="url(#crownGold)" />
+                <defs>
+                  <linearGradient id="crownGold" x1="3" y1="3" x2="33" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FCE49C" />
+                    <stop offset="0.55" stop-color="#D4A64E" />
+                    <stop offset="1" stop-color="#A67A28" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="hero-brand-en">ELMEZYANY</span>
+              <span class="hero-brand-ar">المزياني بيو</span>
+            </div>
+
+            <h1 class="hero-title">
+              منتجات طبيعية
+              <br />
+              مغربية أصلية
+            </h1>
+
+            <p class="hero-desc">
+              العسل الحر، زيت الأركان، زيت الزيتون، التمور وجميع المنتجات الطبيعية.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#order" class="btn btn-gold hero-cta-primary" id="hero-order-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="20" r="1.5" />
+                  <circle cx="18" cy="20" r="1.5" />
+                  <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.48 1.2h9.6a1.5 1.5 0 0 0 1.45-1.12l1.52-6.13H6.2" />
+                </svg>
+                <span>اطلب الآن</span>
+              </a>
+
+              <a
+                href="https://wa.me/212666634676"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-green-outline hero-cta-whatsapp"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
+                </svg>
+                <span>تواصل عبر واتساب</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BENEFITS SECTION ================= -->
+      <section class="benefits-wrapper" aria-label="مميزاتنا">
+        <div class="benefits-panel reveal-on-scroll">
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3.5L6 7.5v7.5c0 6.8 4.3 12.1 10 14 5.7-1.9 10-7.2 10-14V7.5L16 3.5z" />
+                <path d="M11.5 16l3 3 6-6.5" />
+              </svg>
+            </div>
+            <span class="benefit-label">جودة المنتجات</span>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 26V13" />
+                <path d="M16 15C16 9.5 11.5 6 5.5 6C5.5 12 9 16 16 15Z" />
+                <path d="M16 18C16 12.5 20.5 9 26.5 9C26.5 15 23 19 16 18Z" />
+              </svg>
+            </div>
+            <span class="benefit-label">منتجات طبيعية</span>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 10h13v11H5z" />
+                <path d="M18 13h5l4 4v4h-9v-8z" />
+                <circle cx="9.5" cy="23" r="2.2" />
+                <circle cx="22.5" cy="23" r="2.2" />
+                <line x1="2" y1="13.5" x2="6" y2="13.5" />
+                <line x1="3" y1="17" x2="6" y2="17" />
+              </svg>
+            </div>
+            <span class="benefit-label">التوصيل</span>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 6l5-2.5L21 6v5.5L16 14l-5-2.5V6z" />
+                <path d="M11 6l5 2.5L21 6" />
+                <path d="M5.5 17l5-2.5L15.5 17v5.5l-5 2.5-5-2.5V17z" />
+                <path d="M16.5 17l5-2.5 5 2.5v5.5l-5 2.5-5-2.5V17z" />
+              </svg>
+            </div>
+            <span class="benefit-label">البيع بالجملة والتقسيط</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CREAM MOROCCAN CANVAS ================= -->
+      <div class="moroccan-cream-canvas">
+        <!-- ================= PRODUCTS SECTION ================= -->
+        <section class="products-section" id="products" aria-labelledby="products-heading">
+          <div class="section-container">
+            <div class="section-heading-row reveal-on-scroll">
+              <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+              <h2 class="section-title-dark" id="products-heading">أبرز منتجاتنا الطبيعية</h2>
+              <svg class="heading-leaf heading-leaf-flip" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+            </div>
+
+            <div class="products-grid">
+              <!-- Product 1: العسل الحر -->
+              <article class="product-card reveal-on-scroll" data-product-id="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">العسل الحر</h3>
+                    <p class="product-desc">عسل حر طبيعي.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img
+                    src="./assets/images/product-honey.webp"
+                    alt="العسل الحر الطبيعي المغربي مع قرص الشمع"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </article>
+
+              <!-- Product 2: زيت الزيتون -->
+              <article class="product-card reveal-on-scroll" data-product-id="olive-oil">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">زيت الزيتون</h3>
+                    <p class="product-desc">زيت زيتون بلدي.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="olive-oil">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img
+                    src="./assets/images/product-olive-oil.webp"
+                    alt="زيت الزيتون المغربي البلدي في قنينة زجاجية مع حبات الزيتون"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </article>
+
+              <!-- Product 3: زيت الأركان -->
+              <article class="product-card reveal-on-scroll" data-product-id="argan-oil">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">زيت الأركان</h3>
+                    <p class="product-desc">زيت أركان طبيعي.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="argan-oil">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img
+                    src="./assets/images/product-argan-oil.webp"
+                    alt="زيت الأركان المغربي الطبيعي مع ثمار الأركان"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </article>
+
+              <!-- Product 4: التمور -->
+              <article class="product-card reveal-on-scroll" data-product-id="dates">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">التمور</h3>
+                    <p class="product-desc">تمور فاخرة ومنتجات طبيعية أخرى.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="dates">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img
+                    src="./assets/images/product-dates.webp"
+                    alt="تمور مغربية فاخرة في وعاء خشبي"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section class="about-section" id="about" aria-labelledby="about-heading">
+          <div class="about-panel reveal-on-scroll">
+            <div class="about-text-col">
+              <div class="about-title-row">
+                <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                  <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#66BB46" />
+                  <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#9EE06B" />
+                </svg>
+                <h2 class="about-heading" id="about-heading">من نحن؟</h2>
+              </div>
+              <p class="about-paragraph">
+                المزياني بيو متجر مغربي متخصص في بيع العسل الحر وزيت الأركان وزيت الزيتون والتمور ومختلف المنتجات الطبيعية المغربية.
+              </p>
+            </div>
+
+            <div class="about-photo-frame">
+              <img
+                src="./assets/images/about-store.webp"
+                alt="رفوف متجر المزياني بيو المليئة بقنينات زيت الزيتون وزيت الأركان وبرطمانات العسل الحر"
+                loading="lazy"
+                width="600"
+                height="450"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= INSTAGRAM SECTION ================= -->
+        <section class="instagram-section" id="instagram" aria-labelledby="instagram-heading">
+          <div class="section-container">
+            <div class="instagram-header reveal-on-scroll">
+              <div class="instagram-title-row">
+                <svg class="ig-logo-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="igGrad" x1="2" y1="26" x2="26" y2="2" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F58529" />
+                      <stop offset="0.5" stop-color="#DD2A7B" />
+                      <stop offset="1" stop-color="#515BD4" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="2" y="2" width="24" height="24" rx="6.5" fill="url(#igGrad)" />
+                  <circle cx="14" cy="14" r="5.2" stroke="#FFFFFF" stroke-width="2" />
+                  <circle cx="20.4" cy="7.6" r="1.4" fill="#FFFFFF" />
+                </svg>
+                <h2 class="section-title-dark" id="instagram-heading">تابعونا على إنستغرام</h2>
+              </div>
+              <p class="instagram-sub">أكثر من 1,800 متابع يثقون في منتجاتنا الطبيعية</p>
+            </div>
+
+            <div class="instagram-stats-bar reveal-on-scroll">
+              <a
+                href="https://www.instagram.com/elmezyanybio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-handle-btn"
+                dir="ltr"
+              >
+                @elmezyanybio
+              </a>
+
+              <div class="ig-stat-item">
+                <svg class="ig-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <polygon points="10,8.5 16.5,12 10,15.5" fill="currentColor" stroke="none" />
+                </svg>
+                <div class="ig-stat-text">
+                  <strong class="tabular-nums">214.8K</strong>
+                  <span>مشاهدة خلال 30 يوماً</span>
+                </div>
+              </div>
+
+              <div class="ig-stat-divider" aria-hidden="true"></div>
+
+              <div class="ig-stat-item">
+                <svg class="ig-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <circle cx="12" cy="8.5" r="3.5" />
+                  <path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke-linecap="round" />
+                </svg>
+                <div class="ig-stat-text">
+                  <strong class="tabular-nums">1,871</strong>
+                  <span>متابع</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="instagram-thumbs-grid reveal-on-scroll">
+              <a
+                href="https://www.instagram.com/elmezyanybio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-thumb-card"
+                aria-label="مشاهدة فيديو منتجات متجر المزياني بيو على إنستغرام"
+              >
+                <img
+                  src="./assets/images/about-store.webp"
+                  alt="تشكيلة قنينات الزيوت الطبيعية في متجر المزياني بيو"
+                  class="ig-thumb-img ig-crop-shelves"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="ig-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="7,5 16,10 7,15" /></svg>
+                </span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/elmezyanybio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-thumb-card"
+                aria-label="مشاهدة فيديو زيت الزيتون المغربي على إنستغرام"
+              >
+                <img
+                  src="./assets/images/product-olive-oil.webp"
+                  alt="زيت الزيتون المغربي البلدي على إنستغرام المزياني بيو"
+                  class="ig-thumb-img"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="ig-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="7,5 16,10 7,15" /></svg>
+                </span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/elmezyanybio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-thumb-card"
+                aria-label="مشاهدة فيديو العسل الحر على إنستغرام"
+              >
+                <img
+                  src="./assets/images/product-honey.webp"
+                  alt="العسل الحر المغربي الطبيعي على إنستغرام المزياني بيو"
+                  class="ig-thumb-img"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="ig-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="7,5 16,10 7,15" /></svg>
+                </span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/elmezyanybio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-thumb-card"
+                aria-label="مشاهدة فيديو زيت الأركان والتمور على إنستغرام"
+              >
+                <img
+                  src="./assets/images/product-argan-oil.webp"
+                  alt="زيت الأركان المغربي الطبيعي على إنستغرام المزياني بيو"
+                  class="ig-thumb-img"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="ig-play-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="7,5 16,10 7,15" /></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REAL ORDER FORM SECTION ================= -->
+        <section class="order-section" id="order" aria-labelledby="order-heading">
+          <!-- Moroccan Kasbah & Palm Sunset Decorative Backdrop -->
+          <div class="order-kasbah-backdrop" aria-hidden="true">
+            <svg viewBox="0 0 420 140" preserveAspectRatio="none" class="kasbah-svg">
+              <defs>
+                <linearGradient id="kasbahSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFF3D8" stop-opacity="0" />
+                  <stop offset="55%" stop-color="#E7C278" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#9A7132" stop-opacity="0.65" />
+                </linearGradient>
+              </defs>
+              <rect width="420" height="140" fill="url(#kasbahSky)" />
+              <!-- Left Kasbah Silhouette -->
+              <path
+                d="M0 140V84h14v-16h8v-6h6v6h10v16h12V62h10v-7h6v7h10v28h14v50H0z"
+                fill="#B88746"
+                opacity="0.72"
+              />
+              <rect x="20" y="90" width="4" height="7" fill="#704B1F" opacity="0.6" />
+              <rect x="57" y="75" width="5" height="9" fill="#704B1F" opacity="0.6" />
+              <!-- Right Palm Oasis Silhouettes -->
+              <path
+                d="M365 140c2-24 6-46 11-64-9 4-16 11-22 19 4-12 11-21 20-26-10-3-20-1-28 5 7-9 18-13 29-11-7-9-17-13-27-12 10-7 23-6 33 2 2-10 8-19 16-25-4 9-5 19-3 28 9-7 21-10 31-8v92h-60z"
+                fill="#1D3E20"
+                opacity="0.75"
+              />
+              <path
+                d="M92 140c1-16 4-31 7-43-6 3-11 7-15 13 3-8 7-14 13-18-6-2-13 0-19 3 5-6 12-9 20-7-5-6-11-9-18-8 7-5 15-4 22 1 2-7 5-13 11-17-3 6-4 13-2 19 6-5 14-7 21-5v62H92z"
+                fill="#274E29"
+                opacity="0.62"
+              />
+            </svg>
+          </div>
+
+          <div class="section-container">
+            <div class="order-card reveal-on-scroll">
+              <div class="order-card-header">
+                <div class="section-heading-row order-title-row">
+                  <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                    <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                    <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+                  </svg>
+                  <svg class="order-cart-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5" />
+                    <circle cx="18" cy="20" r="1.5" />
+                    <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.48 1.2h9.6a1.5 1.5 0 0 0 1.45-1.12l1.52-6.13H6.2" />
+                  </svg>
+                  <h2 class="section-title-dark" id="order-heading">نموذج طلب منتجاتنا</h2>
+                  <svg class="heading-leaf heading-leaf-flip" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                    <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                    <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+                  </svg>
+                </div>
+                <p class="order-subtitle">املأ البيانات التالية وسيتم التواصل معك لتأكيد الطلب.</p>
+              </div>
+
+              <!-- Optional Cart Transfer Summary -->
+              <div class="order-cart-summary" id="order-cart-summary" hidden>
+                <div class="order-cart-summary-head">
+                  <span>المنتجات المختارة في السلة:</span>
+                  <button type="button" class="order-cart-edit-btn" id="open-cart-from-form">تعديل السلة</button>
+                </div>
+                <ul class="order-cart-list" id="order-cart-list"></ul>
+              </div>
+
+              <form id="whatsapp-order-form" novalidate>
+                <div class="form-grid">
+                  <!-- الاسم الكامل -->
+                  <div class="form-field">
+                    <label for="customer-name" class="field-label">
+                      الاسم الكامل <span class="req-star">*</span>
+                    </label>
+                    <div class="input-wrap">
+                      <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="8.5" r="3.5" />
+                        <path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke-linecap="round" />
+                      </svg>
+                      <input
+                        type="text"
+                        id="customer-name"
+                        name="customerName"
+                        class="form-control"
+                        placeholder="اكتب اسمك هنا"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <!-- رقم الهاتف -->
+                  <div class="form-field">
+                    <label for="customer-phone" class="field-label">
+                      رقم الهاتف <span class="req-star">*</span>
+                    </label>
+                    <div class="input-wrap">
+                      <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                      <input
+                        type="tel"
+                        id="customer-phone"
+                        name="customerPhone"
+                        class="form-control form-control-ltr"
+                        placeholder="06xxxxxxxx"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        dir="ltr"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <!-- المنتج -->
+                  <div class="form-field">
+                    <label for="order-product" class="field-label">
+                      المنتج <span class="req-star">*</span>
+                    </label>
+                    <div class="input-wrap select-wrap">
+                      <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z" />
+                        <path d="M4 7.5L12 12l8-4.5" />
+                        <path d="M12 12v9" />
+                      </svg>
+                      <select id="order-product" name="product" class="form-control form-select" required>
+                        <option value="">اختر المنتج</option>
+                        <option value="العسل الحر">العسل الحر</option>
+                        <option value="زيت الزيتون">زيت الزيتون</option>
+                        <option value="زيت الأركان">زيت الأركان</option>
+                        <option value="التمور">التمور</option>
+                        <option value="منتجات أخرى">منتجات أخرى</option>
+                        <option value="طلب بالجملة">طلب بالجملة</option>
+                      </select>
+                      <svg class="select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 8 10 12 14 8" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- المدينة -->
+                  <div class="form-field">
+                    <label for="customer-city" class="field-label">
+                      المدينة <span class="req-star">*</span>
+                    </label>
+                    <div class="input-wrap select-wrap">
+                      <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z" />
+                        <circle cx="12" cy="10.5" r="2.2" />
+                      </svg>
+                      <select id="customer-city" name="city" class="form-control form-select" required>
+                        <option value="">اختر مدينتك</option>
+                        <option value="الدار البيضاء">الدار البيضاء</option>
+                        <option value="الرباط">الرباط</option>
+                        <option value="مراكش">مراكش</option>
+                        <option value="فاس">فاس</option>
+                        <option value="طنجة">طنجة</option>
+                        <option value="أكادير">أكادير</option>
+                        <option value="مكناس">مكناس</option>
+                        <option value="وجدة">وجدة</option>
+                        <option value="القنيطرة">القنيطرة</option>
+                        <option value="تطوان">تطوان</option>
+                        <option value="الناظور">الناظور</option>
+                        <option value="الحسيمة">الحسيمة</option>
+                        <option value="سلا">سلا</option>
+                        <option value="المحمدية">المحمدية</option>
+                        <option value="بني ملال">بني ملال</option>
+                        <option value="آسفي">آسفي</option>
+                        <option value="الجديدة">الجديدة</option>
+                        <option value="تازة">تازة</option>
+                        <option value="الراشيدية">الراشيدية</option>
+                        <option value="العيون">العيون</option>
+                        <option value="مدينة أخرى">مدينة أخرى</option>
+                      </select>
+                      <svg class="select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 8 10 12 14 8" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Custom city input if "مدينة أخرى" selected -->
+                <div class="form-field form-field-full" id="custom-city-wrap" hidden>
+                  <label for="custom-city-input" class="field-label">
+                    اكتب اسم مدينتك <span class="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="custom-city-input"
+                    class="form-control form-control-plain"
+                    placeholder="أدخل اسم المدينة"
+                  />
+                </div>
+
+                <!-- الكمية -->
+                <div class="qty-row">
+                  <label for="order-qty" class="field-label qty-label">
+                    الكمية <span class="req-star">*</span>
+                  </label>
+                  <div class="qty-stepper" role="group" aria-label="تحديد الكمية">
+                    <button type="button" class="qty-btn" id="qty-plus" aria-label="زيادة الكمية">+</button>
+                    <input
+                      type="number"
+                      id="order-qty"
+                      name="quantity"
+                      class="qty-input tabular-nums"
+                      value="1"
+                      min="1"
+                      max="999"
+                      readonly
+                      aria-live="polite"
+                    />
+                    <button type="button" class="qty-btn" id="qty-minus" aria-label="إنقاص الكمية">−</button>
+                  </div>
+                </div>
+
+                <!-- العنوان أو ملاحظات إضافية -->
+                <div class="form-field form-field-full">
+                  <label for="order-notes" class="field-label">العنوان أو ملاحظات إضافية</label>
+                  <textarea
+                    id="order-notes"
+                    name="notes"
+                    rows="2"
+                    class="form-control form-textarea"
+                    placeholder="العنوان أو أي ملاحظات إضافية حول الطلب (اختياري)"
+                  ></textarea>
+                </div>
+
+                <div class="form-error" id="form-error" role="alert" aria-live="assertive" hidden></div>
+
+                <button type="submit" class="submit-order-btn" id="submit-order-btn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5" />
+                    <circle cx="18" cy="20" r="1.5" />
+                    <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.48 1.2h9.6a1.5 1.5 0 0 0 1.45-1.12l1.52-6.13H6.2" />
+                  </svg>
+                  <span>تأكيد الطلب</span>
+                </button>
+
+                <div class="whatsapp-ready-box" id="whatsapp-ready-box" hidden>
+                  <p class="whatsapp-ready-text">
+                    تم تجهيز رسالة طلبك. اضغط على الزر أدناه لإرسالها عبر واتساب مباشرة إلى المزياني بيو:
+                  </p>
+                  <a
+                    href="https://wa.me/212666634676"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="whatsapp-direct-link"
+                    id="whatsapp-direct-link"
+                  >
+                    إرسال الطلب عبر واتساب الآن
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer" id="contact">
+      <!-- Moroccan Golden Corner Ornaments -->
+      <svg class="footer-ornament footer-ornament-right" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+        <path d="M90 90H10C10 55 30 30 62 18C73 14 82 6 90 0V90Z" stroke="#D4A64E" stroke-width="1.2" opacity="0.45" />
+        <path d="M90 90H30C32 62 50 42 78 32L90 26V90Z" stroke="#F4CE78" stroke-width="1" opacity="0.55" />
+        <circle cx="65" cy="65" r="14" stroke="#D4A64E" stroke-width="1" opacity="0.45" />
+        <path d="M65 46L70 60L84 65L70 70L65 84L60 70L46 65L60 60L65 46Z" stroke="#F4CE78" stroke-width="1" opacity="0.5" />
+      </svg>
+
+      <svg class="footer-ornament footer-ornament-left" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+        <path d="M0 90H80C80 55 60 30 28 18C17 14 8 6 0 0V90Z" stroke="#D4A64E" stroke-width="1.2" opacity="0.45" />
+        <path d="M0 90H60C58 62 40 42 12 32L0 26V90Z" stroke="#F4CE78" stroke-width="1" opacity="0.55" />
+        <circle cx="25" cy="65" r="14" stroke="#D4A64E" stroke-width="1" opacity="0.45" />
+        <path d="M25 46L30 60L44 65L30 70L25 84L20 70L6 65L20 60L25 46Z" stroke="#F4CE78" stroke-width="1" opacity="0.5" />
+      </svg>
+
+      <div class="footer-container">
+        <div class="footer-brand-row">
+          <span class="footer-brand-en">ELMEZYANY BIO</span>
+          <span class="footer-brand-sep" aria-hidden="true">|</span>
+          <span class="footer-brand-ar">المزياني بيو</span>
+        </div>
+
+        <a href="tel:+212666634676" class="footer-phone-link" dir="ltr">
+          <span class="footer-phone-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z" />
+            </svg>
+          </span>
+          <span class="tabular-nums">0666634676</span>
+        </a>
+
+        <div class="footer-primary-links">
+          <a
+            href="https://wa.me/212666634676"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-pill-btn footer-whatsapp-btn"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
+            </svg>
+            <span>تواصل عبر واتساب</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/elmezyanybio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-pill-btn footer-social-pill"
+            dir="ltr"
+          >
+            <svg class="btn-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6.5" fill="url(#igGradFooter)" />
+              <circle cx="14" cy="14" r="5.2" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="20.4" cy="7.6" r="1.4" fill="#FFFFFF" />
+              <defs>
+                <linearGradient id="igGradFooter" x1="2" y1="26" x2="26" y2="2" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F58529" />
+                  <stop offset="0.5" stop-color="#DD2A7B" />
+                  <stop offset="1" stop-color="#515BD4" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>@elmezyanybio</span>
+          </a>
+        </div>
+
+        <div class="footer-secondary-socials">
+          <a
+            href="https://www.facebook.com/ELMEZYANYBIO/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-mini"
+            aria-label="صفحة فيسبوك ELMEZYANY BIO"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z" />
+            </svg>
+            <span>ELMEZYANY BIO</span>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/search?q=ELMEZYAN%20BIO"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-mini"
+            aria-label="حساب تيك توك ELMEZYAN BIO"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
+            </svg>
+            <span>ELMEZYAN BIO</span>
+          </a>
+        </div>
+
+        <p class="footer-copy">© 2026 المزياني بيو - ELMEZYANY BIO</p>
+      </div>
+    </footer>
+
+    <!-- ================= FIXED MOBILE BOTTOM BAR ================= -->
+    <div class="mobile-bottom-bar" role="region" aria-label="تواصل سريع">
+      <a href="tel:+212666634676" class="bottom-bar-btn bottom-bar-call">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z" />
+        </svg>
+        <span>اتصل بنا</span>
+      </a>
+
+      <a
+        href="https://wa.me/212666634676"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bottom-bar-btn bottom-bar-wa"
+      >
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
+        </svg>
+        <span>تواصل عبر واتساب</span>
+      </a>
+    </div>
+
+    <!-- ================= PRODUCT DETAILS MODAL ================= -->
+    <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
+      <div class="modal-card">
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="إغلاق نافذة المنتج">×</button>
+        <div class="modal-media">
+          <img id="modal-product-img" src="./assets/images/product-honey.webp" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="modal-body">
+          <h3 class="modal-title" id="modal-product-title">العسل الحر</h3>
+          <p class="modal-desc" id="modal-product-desc">عسل حر طبيعي.</p>
+
+          <div class="modal-qty-row">
+            <span class="modal-qty-label">الكمية:</span>
+            <div class="qty-stepper modal-stepper">
+              <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="زيادة الكمية">+</button>
+              <span class="qty-input tabular-nums" id="modal-qty-val">1</span>
+              <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="إنقاص الكمية">−</button>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-gold modal-action-btn" id="modal-add-to-cart">
+              أضف إلى السلة
+            </button>
+            <button type="button" class="btn btn-green-solid modal-action-btn" id="modal-order-now">
+              اطلب هذا المنتج الآن
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SHOPPING CART DRAWER ================= -->
+    <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title" id="cart-drawer-title">سلة المشتريات</h3>
+        <button type="button" class="drawer-close-btn" id="cart-close-btn" aria-label="إغلاق السلة">×</button>
+      </div>
+
+      <div class="cart-drawer-body" id="cart-items-container">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <div class="cart-drawer-footer" id="cart-drawer-footer" hidden>
+        <div class="cart-summary-line">
+          <span>مجموع المنتجات المختارة:</span>
+          <strong class="tabular-nums" id="cart-total-qty">0</strong>
+        </div>
+        <button type="button" class="btn btn-gold cart-checkout-btn" id="cart-transfer-btn">
+          نقل المنتجات إلى نموذج الطلب
+        </button>
+        <button type="button" class="cart-clear-btn" id="cart-clear-btn">إفراغ السلة</button>
+      </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

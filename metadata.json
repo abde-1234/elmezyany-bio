@@ -1,0 +1,6 @@
+{
+  "name": "المزياني بيو | ELMEZYANY BIO",
+  "description": "اكتشف منتجات المزياني بيو من العسل الحر وزيت الأركان وزيت الزيتون والتمور، واطلب منتجاتك مباشرة عبر واتساب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
