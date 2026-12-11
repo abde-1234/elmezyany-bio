@@ -31,6 +31,37 @@ const PRODUCTS = {
     desc: 'تمور فاخرة ومنتجات طبيعية أخرى.',
     image: './assets/images/product-dates.webp',
   },
+  'testosterone-mix': {
+    id: 'testosterone-mix',
+    name: 'خلطة التستوستيرون',
+    desc: 'خلطة طبيعية مميزة بمكونات مختارة بعناية.',
+    image: './assets/images/product-testosterone.webp',
+  },
+  'herbal-digestive': {
+    id: 'herbal-digestive',
+    name: 'خلطة بومزوي',
+    orderValue: 'خلطة بومزوي - مكمل عشبي طبيعي',
+    desc: 'مكمل طبيعي بمكونات نباتية مختارة.',
+    image: './assets/images/product-digestive.webp',
+  },
+  'amlou-almond': {
+    id: 'amlou-almond',
+    name: 'أملو باللوز',
+    desc: 'أملو باللوز 100% طبيعي بمذاق أصيل.',
+    image: './assets/images/product-amlou.webp',
+  },
+  'honey-nuts': {
+    id: 'honey-nuts',
+    name: 'مكسرات بالعسل',
+    desc: 'مزيج طبيعي من العسل والمكسرات المختارة.',
+    image: './assets/images/product-honey-nuts.webp',
+  },
+  'natural-supplement': {
+    id: 'natural-supplement',
+    name: 'مكمل غذائي طبيعي',
+    desc: 'مكمل غذائي طبيعي لدعم النشاط والحيوية.',
+    image: './assets/images/product-supplement.webp',
+  },
 };
 
 /* ---------------- State ---------------- */
@@ -311,7 +342,7 @@ if (cartTransferBtn) {
     if (cart.length > 0 && orderProductSelect && orderQtyInput) {
       const firstProduct = PRODUCTS[cart[0].id];
       if (firstProduct) {
-        orderProductSelect.value = firstProduct.name;
+        orderProductSelect.value = firstProduct.orderValue || firstProduct.name;
       }
       orderQtyInput.value = String(getTotalCartQty());
     }
@@ -338,6 +369,9 @@ function openProductModal(productId) {
   if (modalTitle) modalTitle.textContent = product.name;
   if (modalDesc) modalDesc.textContent = product.desc;
   if (modalQtyVal) modalQtyVal.textContent = '1';
+  if (orderProductSelect) {
+    orderProductSelect.value = product.orderValue || product.name;
+  }
 
   productModal.hidden = false;
 }
@@ -399,7 +433,7 @@ if (modalOrderNowBtn) {
     if (!activeModalProductId) return;
     const product = PRODUCTS[activeModalProductId];
     if (product && orderProductSelect && orderQtyInput) {
-      orderProductSelect.value = product.name;
+      orderProductSelect.value = product.orderValue || product.name;
       orderQtyInput.value = String(modalQty);
     }
     closeProductModal();
@@ -514,7 +548,10 @@ if (orderForm) {
     let productSummary = selectedProduct;
     if (cart.length > 0) {
       const cartText = cart.map((item) => `${PRODUCTS[item.id].name} (${item.qty})`).join('، ');
-      if (selectedProduct && !cart.some((item) => PRODUCTS[item.id].name === selectedProduct)) {
+      if (
+        selectedProduct &&
+        !cart.some((item) => (PRODUCTS[item.id].orderValue || PRODUCTS[item.id].name) === selectedProduct)
+      ) {
         productSummary = `${selectedProduct} + السلة: ${cartText}`;
       } else {
         productSummary = cartText;

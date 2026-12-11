@@ -532,6 +532,12 @@ a {
   box-shadow: 0 10px 22px rgba(23, 26, 19, 0.14);
 }
 
+.product-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 10px) / 2);
+}
+
 .product-card-body {
   display: flex;
   flex-direction: column;
@@ -1715,6 +1721,9 @@ a {
     padding: 6px;
     gap: 4px;
   }
+  .product-card:last-child:nth-child(odd) {
+    width: calc((100% - 7px) / 2);
+  }
   .product-title {
     font-size: 12px;
   }
@@ -1812,6 +1821,10 @@ a {
     padding: 14px;
     gap: 12px;
     border-radius: 20px;
+  }
+
+  .product-card:last-child:nth-child(odd) {
+    width: calc((100% - 18px) / 2);
   }
 
   .product-title {
