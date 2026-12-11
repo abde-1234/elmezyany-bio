@@ -624,17 +624,17 @@ a {
 }
 
 .product-card {
-  background: linear-gradient(155deg, #FFFDF5 0%, #FAECD0 100%);
+  background: linear-gradient(160deg, #FFFDF7 0%, #FAECD0 100%);
   border: 1.5px solid var(--color-gold);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 8px;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: stretch;
-  gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 253, 246, 0.85), var(--shadow-card);
+  padding: 7px 7px 9px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .product-card[hidden] {
@@ -643,13 +643,53 @@ a {
 
 .product-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(23, 26, 19, 0.14);
+  border-color: var(--color-gold-dark);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 246, 0.9), 0 10px 22px rgba(23, 26, 19, 0.14);
 }
 
 .product-card.is-odd-last {
   grid-column: 1 / -1;
   justify-self: center;
   width: calc((100% - 10px) / 2);
+}
+
+.catalog-more-wrap {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.catalog-more-wrap[hidden] {
+  display: none;
+}
+
+.catalog-more-btn {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #173C20 0%, #0D2312 100%);
+  color: var(--color-gold-bright);
+  border: 1.5px solid var(--color-gold);
+  font-size: 13px;
+  font-weight: 800;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(16, 42, 22, 0.22);
+}
+
+.catalog-more-btn:hover {
+  background: #1F4E2A;
+  transform: translateY(-1px);
+}
+
+.catalog-more-arrow {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.catalog-more-btn[aria-expanded='true'] .catalog-more-arrow {
+  transform: rotate(180deg);
 }
 
 .products-empty-state {
@@ -689,11 +729,14 @@ a {
 }
 
 .product-card-body {
+  flex: 1;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: 2px 2px 2px 0;
+  align-items: center;
+  text-align: center;
+  padding: 0 2px;
   min-width: 0;
 }
 
@@ -706,34 +749,40 @@ a {
   font-size: 13.5px;
   font-weight: 900;
   color: var(--color-dark-text);
-  line-height: 1.25;
+  line-height: 1.28;
   margin-bottom: 3px;
 }
 
 .product-desc {
-  font-size: 10.5px;
+  font-size: 10.8px;
   font-weight: 500;
   color: var(--color-muted-text);
-  line-height: 1.35;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .product-btn {
+  width: 100%;
   margin-top: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   background: linear-gradient(180deg, #173C20 0%, #0D2312 100%);
   color: var(--color-cream);
-  border: 1px solid rgba(212, 166, 78, 0.7);
+  border: 1px solid rgba(212, 166, 78, 0.78);
   border-radius: 999px;
-  padding: 5px 9px;
+  padding: 6px 10px;
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  min-height: 28px;
+  min-height: 32px;
+  box-shadow: 0 3px 8px rgba(16, 42, 22, 0.18);
   transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
@@ -747,17 +796,32 @@ a {
 }
 
 .product-media {
-  border-radius: 11px;
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
   overflow: hidden;
-  border: 1px solid rgba(212, 166, 78, 0.45);
-  background: #F4E4C1;
-  aspect-ratio: 1 / 1.08;
+  border: 1.5px solid rgba(212, 166, 78, 0.72);
+  background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F4E2BC 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 253, 246, 0.85), 0 5px 14px rgba(23, 26, 19, 0.12);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+.product-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 -14px 20px rgba(23, 26, 19, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .product-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 
@@ -1131,6 +1195,99 @@ a {
 .ig-play-badge svg {
   width: 12px;
   height: 12px;
+}
+
+.social-channels-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.social-channel-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #FFFDF5 0%, #FAECD0 100%);
+  border: 1.5px solid var(--color-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 246, 0.85), var(--shadow-card);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.social-channel-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 8px 18px rgba(23, 26, 19, 0.14);
+}
+
+.social-channel-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(212, 166, 78, 0.6);
+  box-shadow: 0 3px 8px rgba(8, 10, 7, 0.16);
+}
+
+.social-channel-badge svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social-badge-fb {
+  background: linear-gradient(180deg, #1877F2 0%, #0E5AC1 100%);
+  color: #FFFFFF;
+}
+
+.social-badge-tt {
+  background: linear-gradient(180deg, #1A1D18 0%, #080A07 100%);
+  color: var(--color-gold-bright);
+}
+
+.social-channel-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.social-channel-name {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--color-dark-text);
+  line-height: 1.25;
+}
+
+.social-channel-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-muted-text);
+  line-height: 1.3;
+}
+
+.social-channel-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: linear-gradient(180deg, #173C20 0%, #0D2312 100%);
+  color: var(--color-cream);
+  border: 1px solid rgba(212, 166, 78, 0.78);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 30px;
 }
 
 /* ================= FAQ SECTION ================= */
@@ -2455,8 +2612,8 @@ a {
     gap: 7px;
   }
   .product-card {
-    padding: 6px;
-    gap: 4px;
+    padding: 6px 6px 8px;
+    gap: 6px;
   }
   .product-card.is-odd-last {
     width: calc((100% - 7px) / 2);
@@ -2475,14 +2632,15 @@ a {
     justify-content: center;
   }
   .product-title {
-    font-size: 12px;
+    font-size: 12.5px;
   }
   .product-desc {
-    font-size: 9.5px;
+    font-size: 10px;
   }
   .product-btn {
-    font-size: 9px;
-    padding: 4px 7px;
+    font-size: 9.5px;
+    padding: 5px 8px;
+    min-height: 30px;
   }
   .ig-handle-btn {
     padding: 6px 8px;
@@ -2597,9 +2755,23 @@ a {
   }
 
   .product-card {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
     padding: 14px;
     gap: 12px;
     border-radius: 20px;
+  }
+
+  .product-card-body {
+    align-items: flex-start;
+    text-align: start;
+    padding: 2px 2px 2px 0;
+  }
+
+  .product-media {
+    align-self: center;
+    border-radius: 14px;
   }
 
   .product-card.is-odd-last {
@@ -2636,9 +2808,12 @@ a {
 
   .product-desc {
     font-size: 14px;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
 
   .product-btn {
+    width: auto;
     padding: 8px 16px;
     font-size: 13px;
     min-height: 36px;
@@ -2670,6 +2845,30 @@ a {
 
   .instagram-thumbs-grid {
     gap: 16px;
+  }
+
+  .social-channels-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .social-channel-card {
+    padding: 12px 14px;
+  }
+
+  .social-channel-name {
+    font-size: 14px;
+  }
+
+  .social-channel-meta {
+    font-size: 12px;
+  }
+
+  .social-channel-cta {
+    font-size: 11.5px;
+    padding: 6px 13px;
+    min-height: 34px;
   }
 
   .order-section {

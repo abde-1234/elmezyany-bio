@@ -62,7 +62,8 @@
         },
         "sameAs": [
           "https://www.instagram.com/elmezyanybio/",
-          "https://www.facebook.com/ELMEZYANYBIO/"
+          "https://www.facebook.com/elmezyanybio/",
+          "https://www.tiktok.com/@elmezyanybio"
         ]
       }
     </script>
@@ -739,6 +740,19 @@
               </article>
             </div>
 
+            <!-- Show More / Show Less Toggle for "الكل" View -->
+            <div class="catalog-more-wrap" id="catalog-more-wrap" hidden>
+              <button
+                type="button"
+                class="btn catalog-more-btn"
+                id="catalog-show-more-btn"
+                aria-expanded="false"
+              >
+                <span id="catalog-more-label">عرض جميع المنتجات (23)</span>
+                <span class="catalog-more-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+
             <!-- Empty Search / Filter State -->
             <div class="products-empty-state" id="products-empty-state" hidden>
               <p class="empty-state-text">لم يتم العثور على المنتج، تواصل معنا للمساعدة.</p>
@@ -1085,6 +1099,51 @@
                 />
                 <span class="ig-play-badge" aria-hidden="true">
                   <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="7,5 16,10 7,15" /></svg>
+                </span>
+              </a>
+            </div>
+
+            <!-- Official Facebook & TikTok Pages -->
+            <div class="social-channels-grid reveal-on-scroll" aria-label="صفحاتنا على فيسبوك وتيك توك">
+              <a
+                href="https://www.facebook.com/elmezyanybio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-channel-card"
+              >
+                <span class="social-channel-badge social-badge-fb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z" />
+                  </svg>
+                </span>
+                <span class="social-channel-info">
+                  <strong class="social-channel-name">فيسبوك • <span dir="ltr">Elmezyany bio</span></strong>
+                  <span class="social-channel-meta">29 ألف متابع • الجديدة / تارودانت</span>
+                </span>
+                <span class="social-channel-cta">
+                  <span>زيارة الصفحة</span>
+                  <span class="arrow-glyph" aria-hidden="true">←</span>
+                </span>
+              </a>
+
+              <a
+                href="https://www.tiktok.com/@elmezyanybio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-channel-card"
+              >
+                <span class="social-channel-badge social-badge-tt" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
+                  </svg>
+                </span>
+                <span class="social-channel-info">
+                  <strong class="social-channel-name">تيك توك • <span dir="ltr">@elmezyanybio</span></strong>
+                  <span class="social-channel-meta">5,480 متابع • 69 ألف إعجاب</span>
+                </span>
+                <span class="social-channel-cta">
+                  <span>متابعة الحساب</span>
+                  <span class="arrow-glyph" aria-hidden="true">←</span>
                 </span>
               </a>
             </div>
@@ -1558,29 +1617,29 @@
 
         <div class="footer-secondary-socials">
           <a
-            href="https://www.facebook.com/ELMEZYANYBIO/"
+            href="https://www.facebook.com/elmezyanybio/"
             target="_blank"
             rel="noopener noreferrer"
             class="footer-social-mini"
-            aria-label="صفحة فيسبوك ELMEZYANY BIO"
+            aria-label="صفحة فيسبوك Elmezyany bio"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z" />
             </svg>
-            <span>ELMEZYANY BIO</span>
+            <span>فيسبوك: <span dir="ltr">Elmezyany bio</span></span>
           </a>
 
           <a
-            href="https://www.tiktok.com/search?q=ELMEZYAN%20BIO"
+            href="https://www.tiktok.com/@elmezyanybio"
             target="_blank"
             rel="noopener noreferrer"
             class="footer-social-mini"
-            aria-label="حساب تيك توك ELMEZYAN BIO"
+            aria-label="حساب تيك توك ELMEZYANY BIO (@elmezyanybio)"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
             </svg>
-            <span>ELMEZYAN BIO</span>
+            <span>تيك توك: <span dir="ltr">@elmezyanybio</span></span>
           </a>
         </div>
 

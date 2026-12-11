@@ -42,6 +42,7 @@ const CATALOG_PRODUCTS = [
     ingredients: null,
     availabilityStatus: null,
     isSensitiveInterest: false,
+    featuredInAll: true,
   },
   {
     id: 'olive-oil',
@@ -60,6 +61,7 @@ const CATALOG_PRODUCTS = [
     ingredients: null,
     availabilityStatus: null,
     isSensitiveInterest: false,
+    featuredInAll: true,
   },
   {
     id: 'argan-oil',
@@ -78,6 +80,7 @@ const CATALOG_PRODUCTS = [
     ingredients: null,
     availabilityStatus: null,
     isSensitiveInterest: false,
+    featuredInAll: true,
   },
   {
     id: 'dates',
@@ -96,6 +99,7 @@ const CATALOG_PRODUCTS = [
     ingredients: null,
     availabilityStatus: null,
     isSensitiveInterest: false,
+    featuredInAll: true,
   },
   {
     id: 'amlou',
@@ -132,6 +136,7 @@ const CATALOG_PRODUCTS = [
     ingredients: null,
     availabilityStatus: null,
     isSensitiveInterest: false,
+    featuredInAll: true,
   },
   {
     id: 'nuts',
@@ -393,6 +398,7 @@ const CATALOG_PRODUCTS = [
     ingredients: null,
     availabilityStatus: null,
     isSensitiveInterest: false,
+    featuredInAll: true,
   },
   {
     id: 'medjool-dates',
@@ -463,6 +469,7 @@ const VERIFIED_REVIEWS = [];
 /* ---------------- State ---------------- */
 let cart = loadCart();
 let activeCategory = 'all';
+let isAllCategoryExpanded = false;
 let searchQuery = '';
 let activeModalProductId = null;
 let selectedModalVariant = '';
@@ -658,6 +665,9 @@ const categoryTabsContainer = document.getElementById('category-tabs');
 const searchInput = document.getElementById('product-search-input');
 const searchClearBtn = document.getElementById('product-search-clear');
 const productsGrid = document.getElementById('products-grid');
+const catalogMoreWrap = document.getElementById('catalog-more-wrap');
+const catalogShowMoreBtn = document.getElementById('catalog-show-more-btn');
+const catalogMoreLabel = document.getElementById('catalog-more-label');
 const productsEmptyState = document.getElementById('products-empty-state');
 const resetCatalogFiltersBtn = document.getElementById('reset-catalog-filters');
 
@@ -881,6 +891,7 @@ function syncCatalogAndDropdownFromCentralData() {
 function applyCatalogFilters() {
   if (!productsGrid) return;
   const normalizedQuery = normalizeArabic(searchQuery);
+  const isAllDefaultView = activeCategory === 'all' && !normalizedQuery;
   const cards = Array.from(productsGrid.querySelectorAll('.product-card'));
   const visibleCards = [];
 
@@ -898,8 +909,9 @@ function applyCatalogFilters() {
       `${product.name} ${product.desc} ${product.categoryLabel} ${getProductOptionsList(product).join(' ')}`
     );
     const matchesSearch = !normalizedQuery || searchableText.includes(normalizedQuery);
+    const matchesFeatured = !isAllDefaultView || isAllCategoryExpanded || Boolean(product.featuredInAll);
 
-    const visible = matchesCategory && matchesSearch;
+    const visible = matchesCategory && matchesSearch && matchesFeatured;
     card.hidden = !visible;
     if (visible) {
       visibleCards.push(card);
@@ -910,9 +922,34 @@ function applyCatalogFilters() {
     visibleCards[visibleCards.length - 1].classList.add('is-odd-last');
   }
 
+  if (catalogMoreWrap && catalogShowMoreBtn && catalogMoreLabel) {
+    if (isAllDefaultView && CATALOG_COUNT > visibleCards.length || (isAllDefaultView && isAllCategoryExpanded)) {
+      catalogMoreWrap.hidden = false;
+      catalogShowMoreBtn.setAttribute('aria-expanded', String(isAllCategoryExpanded));
+      catalogMoreLabel.textContent = isAllCategoryExpanded
+        ? 'عرض منتجات أقل'
+        : `عرض جميع المنتجات (${CATALOG_COUNT})`;
+    } else {
+      catalogMoreWrap.hidden = true;
+    }
+  }
+
   if (productsEmptyState) {
     productsEmptyState.hidden = visibleCards.length > 0;
   }
+}
+
+if (catalogShowMoreBtn) {
+  catalogShowMoreBtn.addEventListener('click', () => {
+    isAllCategoryExpanded = !isAllCategoryExpanded;
+    applyCatalogFilters();
+    if (!isAllCategoryExpanded) {
+      const productsSection = document.getElementById('products');
+      if (productsSection) {
+        productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
 }
 
 if (categoryTabsContainer) {
@@ -921,6 +958,7 @@ if (categoryTabsContainer) {
     if (!pill) return;
     const nextCategory = pill.getAttribute('data-category') || 'all';
     activeCategory = nextCategory;
+    isAllCategoryExpanded = false;
 
     categoryTabsContainer.querySelectorAll('.category-pill').forEach((tab) => {
       const selected = tab === pill;
@@ -963,6 +1001,7 @@ if (searchClearBtn && searchInput) {
 if (resetCatalogFiltersBtn) {
   resetCatalogFiltersBtn.addEventListener('click', () => {
     activeCategory = 'all';
+    isAllCategoryExpanded = false;
     searchQuery = '';
     if (searchInput) searchInput.value = '';
     if (searchClearBtn) searchClearBtn.hidden = true;
