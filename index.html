@@ -2,20 +2,39 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>المزياني بيو | العسل الحر وزيت الأركان والمنتجات الطبيعية المغربية</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>المزياني بيو | العسل الحر وزيت الأركان وأملو والمنتجات الطبيعية المغربية</title>
     <meta
       name="description"
-      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الأركان وزيت الزيتون والتمور، واطلب منتجاتك مباشرة عبر واتساب."
+      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الزيتون وزيت الأركان وأملو والمكسرات والتمور، وتواصل معنا مباشرة عبر واتساب لطلب منتجاتك."
     />
-    <meta property="og:title" content="المزياني بيو | العسل الحر وزيت الأركان والمنتجات الطبيعية المغربية" />
+    <link rel="canonical" href="https://elmezyany-bio-murex.vercel.app/" />
+
+    <!-- Open Graph & Social Preview -->
+    <meta property="og:site_name" content="ELMEZYANY BIO | المزياني بيو" />
+    <meta property="og:locale" content="ar_MA" />
+    <meta property="og:url" content="https://elmezyany-bio-murex.vercel.app/" />
+    <meta
+      property="og:title"
+      content="المزياني بيو | العسل الحر وزيت الأركان وأملو والمنتجات الطبيعية المغربية"
+    />
     <meta
       property="og:description"
-      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الأركان وزيت الزيتون والتمور، واطلب منتجاتك مباشرة عبر واتساب."
+      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الزيتون وزيت الأركان وأملو والمكسرات والتمور، وتواصل معنا مباشرة عبر واتساب لطلب منتجاتك."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./assets/images/brand-logo.webp" />
+    <meta property="og:image" content="https://elmezyany-bio-murex.vercel.app/assets/images/brand-logo.webp" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="المزياني بيو | العسل الحر وزيت الأركان وأملو والمنتجات الطبيعية المغربية"
+    />
+    <meta
+      name="twitter:description"
+      content="اكتشف منتجات المزياني بيو من العسل الحر وزيت الزيتون وزيت الأركان وأملو والمكسرات والتمور، وتواصل معنا مباشرة عبر واتساب لطلب منتجاتك."
+    />
+    <meta name="twitter:image" content="https://elmezyany-bio-murex.vercel.app/assets/images/brand-logo.webp" />
+
     <meta name="theme-color" content="#102A16" />
     <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
 
@@ -27,10 +46,31 @@
       rel="stylesheet"
     />
 
+    <!-- Structured Data: Organization (verified info only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ELMEZYANY BIO | المزياني بيو",
+        "url": "https://elmezyany-bio-murex.vercel.app/",
+        "logo": "https://elmezyany-bio-murex.vercel.app/assets/images/brand-logo.webp",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+212666634676",
+          "contactType": "customer service",
+          "availableLanguage": ["ar", "fr"]
+        },
+        "sameAs": [
+          "https://www.instagram.com/elmezyanybio/",
+          "https://www.facebook.com/ELMEZYANYBIO/"
+        ]
+      }
+    </script>
+
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <!-- ================= HEADER ================= -->
+    <!-- ================= 01. HEADER ================= -->
     <header class="site-header" id="top">
       <div class="header-inner">
         <!-- Right in RTL: Shopping Cart Trigger -->
@@ -83,9 +123,10 @@
         <nav class="desktop-nav" aria-label="التنقل الرئيسي">
           <a href="#hero" class="nav-link">الرئيسية</a>
           <a href="#products" class="nav-link">منتجاتنا</a>
+          <a href="#packs" class="nav-link">الباقات</a>
+          <a href="#wholesale" class="nav-link">الجملة</a>
           <a href="#about" class="nav-link">من نحن</a>
           <a href="#order" class="nav-link">اطلب الآن</a>
-          <a href="#contact" class="nav-link">تواصل معنا</a>
         </nav>
 
         <!-- Left in RTL: Golden Hamburger Menu -->
@@ -109,14 +150,17 @@
       <nav class="mobile-nav" id="mobile-nav" aria-label="القائمة الرئيسية" hidden>
         <a href="#hero" class="mobile-nav-link">الرئيسية</a>
         <a href="#products" class="mobile-nav-link">منتجاتنا</a>
+        <a href="#packs" class="mobile-nav-link">باقات وعروض</a>
+        <a href="#wholesale" class="mobile-nav-link">البيع بالجملة</a>
         <a href="#about" class="mobile-nav-link">من نحن</a>
+        <a href="#faq" class="mobile-nav-link">الأسئلة الشائعة</a>
         <a href="#order" class="mobile-nav-link">اطلب الآن</a>
         <a href="#contact" class="mobile-nav-link">تواصل معنا</a>
       </nav>
     </header>
 
     <main>
-      <!-- ================= HERO SECTION ================= -->
+      <!-- ================= 02. HERO SECTION ================= -->
       <section class="hero-section" id="hero" aria-label="الواجهة الرئيسية">
         <div class="hero-backdrop">
           <img
@@ -126,6 +170,7 @@
             width="1200"
             height="900"
             fetchpriority="high"
+            decoding="sync"
             referrerpolicy="no-referrer"
           />
           <div class="hero-scrim" aria-hidden="true"></div>
@@ -180,6 +225,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-green-outline hero-cta-whatsapp"
+                data-track-wa="hero"
               >
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
@@ -191,7 +237,7 @@
         </div>
       </section>
 
-      <!-- ================= BENEFITS SECTION ================= -->
+      <!-- ================= 03. BENEFITS SECTION ================= -->
       <section class="benefits-wrapper" aria-label="مميزاتنا">
         <div class="benefits-panel reveal-on-scroll">
           <div class="benefit-item">
@@ -245,7 +291,7 @@
 
       <!-- ================= CREAM MOROCCAN CANVAS ================= -->
       <div class="moroccan-cream-canvas">
-        <!-- ================= PRODUCTS SECTION ================= -->
+        <!-- ================= 04 & 05. PRODUCTS SECTION (FILTERS, SEARCH & CATALOG) ================= -->
         <section class="products-section" id="products" aria-labelledby="products-heading">
           <div class="section-container">
             <div class="section-heading-row reveal-on-scroll">
@@ -260,9 +306,49 @@
               </svg>
             </div>
 
-            <div class="products-grid">
+            <!-- Category Filters & Search Bar -->
+            <div class="catalog-controls reveal-on-scroll">
+              <div class="category-tabs" id="category-tabs" role="tablist" aria-label="تصنيفات المنتجات">
+                <button type="button" class="category-pill is-active" role="tab" aria-selected="true" data-category="all">الكل</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="honey">العسل</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="oils">الزيوت</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="amlou">أملو</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="dates">التمور</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="nuts">المكسرات</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="bee-products">منتجات النحل</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="saffron">الزعفران</button>
+                <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="blends">الخلطات والمكملات</button>
+              </div>
+
+              <div class="product-search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.5" y2="16.5" />
+                </svg>
+                <input
+                  type="search"
+                  id="product-search-input"
+                  class="product-search-input"
+                  placeholder="ابحث عن منتج..."
+                  aria-label="ابحث عن منتج"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="product-search-clear"
+                  class="search-clear-btn"
+                  aria-label="مسح البحث"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <!-- Synchronized Product Grid -->
+            <div class="products-grid" id="products-grid">
               <!-- Product 1: العسل الحر -->
-              <article class="product-card reveal-on-scroll" data-product-id="honey">
+              <article class="product-card" data-product-id="honey" data-category="honey">
                 <div class="product-card-body">
                   <div class="product-card-text">
                     <h3 class="product-title">العسل الحر</h3>
@@ -274,19 +360,12 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-honey.webp"
-                    alt="العسل الحر الطبيعي المغربي مع قرص الشمع"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-honey.webp" alt="العسل الحر الطبيعي المغربي مع قرص الشمع" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
               <!-- Product 2: زيت الزيتون -->
-              <article class="product-card reveal-on-scroll" data-product-id="olive-oil">
+              <article class="product-card" data-product-id="olive-oil" data-category="oils">
                 <div class="product-card-body">
                   <div class="product-card-text">
                     <h3 class="product-title">زيت الزيتون</h3>
@@ -298,19 +377,12 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-olive-oil.webp"
-                    alt="زيت الزيتون المغربي البلدي في قنينة زجاجية مع حبات الزيتون"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-olive-oil.webp" alt="زيت الزيتون المغربي البلدي في قنينة زجاجية مع حبات الزيتون" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
               <!-- Product 3: زيت الأركان -->
-              <article class="product-card reveal-on-scroll" data-product-id="argan-oil">
+              <article class="product-card" data-product-id="argan-oil" data-category="oils">
                 <div class="product-card-body">
                   <div class="product-card-text">
                     <h3 class="product-title">زيت الأركان</h3>
@@ -322,19 +394,12 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-argan-oil.webp"
-                    alt="زيت الأركان المغربي الطبيعي مع ثمار الأركان"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-argan-oil.webp" alt="زيت الأركان المغربي الطبيعي مع ثمار الأركان" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
               <!-- Product 4: التمور -->
-              <article class="product-card reveal-on-scroll" data-product-id="dates">
+              <article class="product-card" data-product-id="dates" data-category="dates">
                 <div class="product-card-body">
                   <div class="product-card-text">
                     <h3 class="product-title">التمور</h3>
@@ -346,67 +411,29 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-dates.webp"
-                    alt="تمور مغربية فاخرة في وعاء خشبي"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-dates.webp" alt="تمور مغربية فاخرة في وعاء خشبي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
-              <!-- Product 5: خلطة التستوستيرون -->
-              <article class="product-card reveal-on-scroll" data-product-id="testosterone-mix">
+              <!-- Product 5: أملو -->
+              <article class="product-card" data-product-id="amlou" data-category="amlou">
                 <div class="product-card-body">
                   <div class="product-card-text">
-                    <h3 class="product-title">خلطة التستوستيرون</h3>
-                    <p class="product-desc">خلطة طبيعية مميزة بمكونات مختارة بعناية.</p>
+                    <h3 class="product-title">أملو</h3>
+                    <p class="product-desc">أملو مغربي طبيعي بمذاق تقليدي أصيل.</p>
                   </div>
-                  <button type="button" class="product-btn" data-open-product="testosterone-mix">
+                  <button type="button" class="product-btn" data-open-product="amlou">
                     <span>عرض المنتج</span>
                     <span class="arrow-glyph" aria-hidden="true">←</span>
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-testosterone.webp"
-                    alt="خلطة التستوستيرون الطبيعية من المزياني بيو"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-amlou.webp" alt="أملو مغربي طبيعي من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
-              <!-- Product 6: خلطة بومزوي / مكمل عشبي طبيعي -->
-              <article class="product-card reveal-on-scroll" data-product-id="herbal-digestive">
-                <div class="product-card-body">
-                  <div class="product-card-text">
-                    <h3 class="product-title">خلطة بومزوي</h3>
-                    <p class="product-desc">مكمل طبيعي بمكونات نباتية مختارة.</p>
-                  </div>
-                  <button type="button" class="product-btn" data-open-product="herbal-digestive">
-                    <span>عرض المنتج</span>
-                    <span class="arrow-glyph" aria-hidden="true">←</span>
-                  </button>
-                </div>
-                <div class="product-media">
-                  <img
-                    src="./assets/images/product-digestive.webp"
-                    alt="خلطة بومزوي مكمل عشبي طبيعي من المزياني بيو"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-              </article>
-
-              <!-- Product 7: أملو باللوز -->
-              <article class="product-card reveal-on-scroll" data-product-id="amlou-almond">
+              <!-- Product 6: أملو باللوز -->
+              <article class="product-card" data-product-id="amlou-almond" data-category="amlou">
                 <div class="product-card-body">
                   <div class="product-card-text">
                     <h3 class="product-title">أملو باللوز</h3>
@@ -418,22 +445,32 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-amlou.webp"
-                    alt="أملو باللوز طبيعي من المزياني بيو"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-amlou.webp" alt="أملو باللوز طبيعي من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
-              <!-- Product 8: مكسرات بالعسل -->
-              <article class="product-card reveal-on-scroll" data-product-id="honey-nuts">
+              <!-- Product 7: المكسرات -->
+              <article class="product-card" data-product-id="nuts" data-category="nuts">
                 <div class="product-card-body">
                   <div class="product-card-text">
-                    <h3 class="product-title">مكسرات بالعسل</h3>
+                    <h3 class="product-title">المكسرات</h3>
+                    <p class="product-desc">مكسرات وبذور طبيعية مختارة بعناية.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="nuts">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/product-nuts.webp" alt="مكسرات ولوز وبذور طبيعية من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 8: المكسرات بالعسل -->
+              <article class="product-card" data-product-id="honey-nuts" data-category="nuts">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">المكسرات بالعسل</h3>
                     <p class="product-desc">مزيج طبيعي من العسل والمكسرات المختارة.</p>
                   </div>
                   <button type="button" class="product-btn" data-open-product="honey-nuts">
@@ -442,19 +479,46 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-honey-nuts.webp"
-                    alt="مكسرات بالعسل الحر من المزياني بيو"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-honey-nuts.webp" alt="المكسرات بالعسل الحر من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
                 </div>
               </article>
 
-              <!-- Product 9: مكمل غذائي طبيعي -->
-              <article class="product-card reveal-on-scroll" data-product-id="natural-supplement">
+              <!-- Product 9: خلطة التستوستيرون -->
+              <article class="product-card" data-product-id="testosterone-mix" data-category="blends">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">خلطة التستوستيرون</h3>
+                    <p class="product-desc">خلطة طبيعية مميزة بمكونات مختارة بعناية.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="testosterone-mix">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/product-testosterone.webp" alt="خلطة التستوستيرون الطبيعية من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 10: خلطة بومزوي -->
+              <article class="product-card" data-product-id="herbal-digestive" data-category="blends">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">خلطة بومزوي</h3>
+                    <p class="product-desc">مكمل طبيعي بمكونات نباتية مختارة.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="herbal-digestive">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/product-digestive.webp" alt="خلطة بومزوي مكمل عشبي طبيعي من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 11: مكمل غذائي طبيعي -->
+              <article class="product-card" data-product-id="natural-supplement" data-category="blends">
                 <div class="product-card-body">
                   <div class="product-card-text">
                     <h3 class="product-title">مكمل غذائي طبيعي</h3>
@@ -466,21 +530,392 @@
                   </button>
                 </div>
                 <div class="product-media">
-                  <img
-                    src="./assets/images/product-supplement.webp"
-                    alt="مكمل غذائي طبيعي مع اللوز والعسل من المزياني بيو"
-                    loading="lazy"
-                    width="400"
-                    height="400"
-                    referrerpolicy="no-referrer"
-                  />
+                  <img src="./assets/images/product-supplement.webp" alt="مكمل غذائي طبيعي مع اللوز والعسل من المزياني بيو" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 12: شمع العسل الطبيعي -->
+              <article class="product-card" data-product-id="honeycomb" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">شمع العسل الطبيعي</h3>
+                    <p class="product-desc">أقراص شمع العسل من خيرات النحل.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="honeycomb">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/honeycomb.webp" alt="أقراص شمع العسل الطبيعي من خيرات النحل" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 13: عسل الزعتر -->
+              <article class="product-card" data-product-id="thyme-honey" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">عسل الزعتر</h3>
+                    <p class="product-desc">عسل الزعتر بمذاقه المميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="thyme-honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/thyme-honey.webp" alt="برطمان عسل الزعتر الطبيعي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 14: عسل الدغموس -->
+              <article class="product-card" data-product-id="euphorbia-honey" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">عسل الدغموس</h3>
+                    <p class="product-desc">عسل الدغموس بمذاق غني ومميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="euphorbia-honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/euphorbia-honey.webp" alt="برطمان عسل الدغموس الطبيعي المغربي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 15: عسل البرتقال -->
+              <article class="product-card" data-product-id="orange-honey" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">عسل البرتقال</h3>
+                    <p class="product-desc">عسل البرتقال بمذاقه المميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="orange-honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/orange-honey.webp" alt="عبوة عسل البرتقال الطبيعي مع ثمار البرتقال" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 16: عسل الأعشاب -->
+              <article class="product-card" data-product-id="herbal-honey" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">عسل الأعشاب</h3>
+                    <p class="product-desc">عسل الأعشاب بمذاق مميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="herbal-honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/herbal-honey.webp" alt="برطمان عسل الأعشاب الطبيعي داخل إطار خشبي سداسي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 17: عسل الخروب -->
+              <article class="product-card" data-product-id="carob-honey" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">عسل الخروب</h3>
+                    <p class="product-desc">عسل الخروب بمذاق غني.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="carob-honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/carob-honey.webp" alt="عبوة عسل الخروب بغطاء برتقالي داخل رف سداسي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 18: عسل الشوكيات -->
+              <article class="product-card" data-product-id="thistle-honey" data-category="honey">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">عسل الشوكيات</h3>
+                    <p class="product-desc">عسل الشوكيات بمذاقه الخاص.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="thistle-honey">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/thistle-honey.webp" alt="برطمان عسل الشوكيات الطبيعي مع أزهار الشوك" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 19: حبوب اللقاح -->
+              <article class="product-card" data-product-id="bee-pollen" data-category="bee-products">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">حبوب اللقاح</h3>
+                    <p class="product-desc">حبوب اللقاح من منتجات النحل.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="bee-pollen">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/bee-pollen.webp" alt="حبوب اللقاح الطبيعية في برطمان زجاجي بغطاء ذهبي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 20: الزعفران -->
+              <article class="product-card" data-product-id="saffron" data-category="saffron">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">الزعفران</h3>
+                    <p class="product-desc">زعفران بخيوط حمراء ومذاق مميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="saffron">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/saffron.webp" alt="علب شفافة مملوءة بخيوط الزعفران الحمراء على طاولة المتجر" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 21: تمر المجهول -->
+              <article class="product-card" data-product-id="medjool-dates" data-category="dates">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">تمر المجهول</h3>
+                    <p class="product-desc">تمر المجهول بتعبئة عملية ومذاق مميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="medjool-dates">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/medjool-dates.webp" alt="تمور المجهول في العلبة المغربية الصفراء والبيضاء" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 22: أملو بزريعة اليقطين -->
+              <article class="product-card" data-product-id="pumpkin-seed-amlou" data-category="amlou">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">أملو بزريعة اليقطين</h3>
+                    <p class="product-desc">أملو بزريعة اليقطين بمذاق مميز.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="pumpkin-seed-amlou">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/pumpkin-seed-amlou.webp" alt="برطمان أملو بزريعة اليقطين بغطاء ذهبي داخل رف خشبي" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+
+              <!-- Product 23: أملو باللوز والزيت البلدية -->
+              <article class="product-card is-odd-last" data-product-id="almond-traditional-oil-amlou" data-category="amlou">
+                <div class="product-card-body">
+                  <div class="product-card-text">
+                    <h3 class="product-title">أملو باللوز والزيت البلدية</h3>
+                    <p class="product-desc">أملو باللوز والزيت البلدية بمذاق أصيل.</p>
+                  </div>
+                  <button type="button" class="product-btn" data-open-product="almond-traditional-oil-amlou">
+                    <span>عرض المنتج</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+                <div class="product-media">
+                  <img src="./assets/images/almond-traditional-oil-amlou.webp" alt="برطمان أملو باللوز وزيت البلدية من المزياني بيو مع اللوز وقنينة زيت" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+                </div>
+              </article>
+            </div>
+
+            <!-- Empty Search / Filter State -->
+            <div class="products-empty-state" id="products-empty-state" hidden>
+              <p class="empty-state-text">لم يتم العثور على المنتج، تواصل معنا للمساعدة.</p>
+              <div class="empty-state-actions">
+                <button type="button" class="btn btn-gold empty-reset-btn" id="reset-catalog-filters">
+                  عرض جميع المنتجات
+                </button>
+                <a
+                  href="https://wa.me/212666634676"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-green-solid empty-wa-btn"
+                  data-track-wa="search_empty"
+                >
+                  تواصل عبر واتساب
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 06. PACKS AND OFFERS SECTION ================= -->
+        <section class="packs-section" id="packs" aria-labelledby="packs-heading">
+          <div class="section-container">
+            <div class="section-heading-row reveal-on-scroll">
+              <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+              <h2 class="section-title-dark" id="packs-heading">باقات وعروض المزياني بيو</h2>
+              <svg class="heading-leaf heading-leaf-flip" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+            </div>
+
+            <div class="packs-grid">
+              <!-- Pack 01 -->
+              <article class="pack-card reveal-on-scroll">
+                <div class="pack-collage" aria-hidden="true">
+                  <img src="./assets/images/product-honey.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                  <img src="./assets/images/product-amlou.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                  <img src="./assets/images/product-olive-oil.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                </div>
+                <div class="pack-content">
+                  <h3 class="pack-title">باقة الفطور المغربي</h3>
+                  <ul class="pack-items-list">
+                    <li>العسل الحر</li>
+                    <li>أملو باللوز</li>
+                    <li>زيت الزيتون</li>
+                  </ul>
+                  <p class="pack-note">باقة مقترحة — تواصل معنا لتأكيد التوفر والثمن</p>
+                  <button
+                    type="button"
+                    class="product-btn pack-cta-btn"
+                    data-pack-name="باقة الفطور المغربي"
+                    data-pack-items="العسل الحر، أملو باللوز، زيت الزيتون"
+                  >
+                    <span>استفسر عن الباقة</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Pack 02 -->
+              <article class="pack-card reveal-on-scroll">
+                <div class="pack-collage pack-collage-2" aria-hidden="true">
+                  <img src="./assets/images/product-olive-oil.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                  <img src="./assets/images/product-argan-oil.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                </div>
+                <div class="pack-content">
+                  <h3 class="pack-title">باقة الزيوت المغربية</h3>
+                  <ul class="pack-items-list">
+                    <li>زيت الزيتون</li>
+                    <li>زيت الأركان</li>
+                  </ul>
+                  <p class="pack-note">باقة مقترحة — تواصل معنا لتأكيد التوفر والثمن</p>
+                  <button
+                    type="button"
+                    class="product-btn pack-cta-btn"
+                    data-pack-name="باقة الزيوت المغربية"
+                    data-pack-items="زيت الزيتون، زيت الأركان"
+                  >
+                    <span>استفسر عن الباقة</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Pack 03 -->
+              <article class="pack-card reveal-on-scroll">
+                <div class="pack-collage" aria-hidden="true">
+                  <img src="./assets/images/product-honey.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                  <img src="./assets/images/product-nuts.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                  <img src="./assets/images/product-honey-nuts.webp" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />
+                </div>
+                <div class="pack-content">
+                  <h3 class="pack-title">باقة العسل والمكسرات</h3>
+                  <ul class="pack-items-list">
+                    <li>العسل الحر</li>
+                    <li>المكسرات</li>
+                    <li>المكسرات بالعسل</li>
+                  </ul>
+                  <p class="pack-note">باقة مقترحة — تواصل معنا لتأكيد التوفر والثمن</p>
+                  <button
+                    type="button"
+                    class="product-btn pack-cta-btn"
+                    data-pack-name="باقة العسل والمكسرات"
+                    data-pack-items="العسل الحر، المكسرات، المكسرات بالعسل"
+                  >
+                    <span>استفسر عن الباقة</span>
+                    <span class="arrow-glyph" aria-hidden="true">←</span>
+                  </button>
                 </div>
               </article>
             </div>
           </div>
         </section>
 
-        <!-- ================= ABOUT SECTION ================= -->
+        <!-- ================= 07. CUSTOMER REVIEWS SECTION (HIDDEN UNTIL REAL APPROVED REVIEWS ARE SUPPLIED) ================= -->
+        <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading" hidden>
+          <div class="section-container">
+            <div class="section-heading-row reveal-on-scroll">
+              <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+              <h2 class="section-title-dark" id="reviews-heading">آراء زبنائنا</h2>
+              <svg class="heading-leaf heading-leaf-flip" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+            </div>
+            <div class="reviews-carousel" id="reviews-carousel">
+              <!-- Populated exclusively from verified, approved customer reviews -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 08. WHOLESALE SECTION ================= -->
+        <section class="wholesale-section" id="wholesale" aria-labelledby="wholesale-heading">
+          <div class="about-panel wholesale-panel reveal-on-scroll">
+            <div class="about-text-col">
+              <div class="about-title-row">
+                <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                  <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#66BB46" />
+                  <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#9EE06B" />
+                </svg>
+                <h2 class="about-heading wholesale-heading" id="wholesale-heading">البيع بالجملة للتجار وأصحاب المحلات</h2>
+              </div>
+              <p class="about-paragraph">
+                كتقلب على مورد للمنتجات الطبيعية المغربية؟ تواصل معنا للاستفسار عن المنتجات المتوفرة والكميات وأثمنة الجملة.
+              </p>
+              <div class="wholesale-cta-wrap">
+                <button type="button" class="btn btn-gold wholesale-cta-btn" id="wholesale-inquiry-btn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
+                  </svg>
+                  <span>اطلب عرض ثمن بالجملة</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="about-photo-frame">
+              <img
+                src="./assets/images/store-honey-shelves.webp"
+                alt="رفوف ومخزون متجر المزياني بيو من العسل الحر والمنتجات الطبيعية المغربية للبيع بالجملة"
+                loading="lazy"
+                width="800"
+                height="1060"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 09. ABOUT SECTION ================= -->
         <section class="about-section" id="about" aria-labelledby="about-heading">
           <div class="about-panel reveal-on-scroll">
             <div class="about-text-col">
@@ -509,7 +944,7 @@
           </div>
         </section>
 
-        <!-- ================= INSTAGRAM SECTION ================= -->
+        <!-- ================= 10. INSTAGRAM SECTION ================= -->
         <section class="instagram-section" id="instagram" aria-labelledby="instagram-heading">
           <div class="section-container">
             <div class="instagram-header reveal-on-scroll">
@@ -566,6 +1001,7 @@
                 </div>
               </div>
             </div>
+            <p class="ig-archive-caption">إحصائيات أرشيفية موثقة من حساب إنستغرام الرسمي</p>
 
             <div class="instagram-thumbs-grid reveal-on-scroll">
               <a
@@ -576,10 +1012,12 @@
                 aria-label="مشاهدة فيديو منتجات متجر المزياني بيو على إنستغرام"
               >
                 <img
-                  src="./assets/images/about-store.webp"
-                  alt="تشكيلة قنينات الزيوت الطبيعية في متجر المزياني بيو"
-                  class="ig-thumb-img ig-crop-shelves"
+                  src="./assets/images/store-honey-shelves.webp"
+                  alt="مخزون العسل الحر والمنتجات الطبيعية على رفوف متجر المزياني بيو"
+                  class="ig-thumb-img"
                   loading="lazy"
+                  width="300"
+                  height="400"
                   referrerpolicy="no-referrer"
                 />
                 <span class="ig-play-badge" aria-hidden="true">
@@ -599,6 +1037,8 @@
                   alt="زيت الزيتون المغربي البلدي على إنستغرام المزياني بيو"
                   class="ig-thumb-img"
                   loading="lazy"
+                  width="300"
+                  height="400"
                   referrerpolicy="no-referrer"
                 />
                 <span class="ig-play-badge" aria-hidden="true">
@@ -611,13 +1051,15 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="ig-thumb-card"
-                aria-label="مشاهدة فيديو العسل الحر على إنستغرام"
+                aria-label="مشاهدة فيديو المكسرات بالعسل على إنستغرام"
               >
                 <img
-                  src="./assets/images/product-honey.webp"
-                  alt="العسل الحر المغربي الطبيعي على إنستغرام المزياني بيو"
+                  src="./assets/images/product-honey-nuts.webp"
+                  alt="المكسرات بالعسل الحر من المزياني بيو على إنستغرام"
                   class="ig-thumb-img"
                   loading="lazy"
+                  width="300"
+                  height="400"
                   referrerpolicy="no-referrer"
                 />
                 <span class="ig-play-badge" aria-hidden="true">
@@ -630,13 +1072,15 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="ig-thumb-card"
-                aria-label="مشاهدة فيديو زيت الأركان والتمور على إنستغرام"
+                aria-label="مشاهدة فيديو متجر المزياني بيو على إنستغرام"
               >
                 <img
-                  src="./assets/images/product-argan-oil.webp"
-                  alt="زيت الأركان المغربي الطبيعي على إنستغرام المزياني بيو"
-                  class="ig-thumb-img"
+                  src="./assets/images/about-store.webp"
+                  alt="رفوف قنينات زيت الزيتون وزيت الأركان في متجر المزياني بيو"
+                  class="ig-thumb-img ig-crop-shelves"
                   loading="lazy"
+                  width="300"
+                  height="400"
                   referrerpolicy="no-referrer"
                 />
                 <span class="ig-play-badge" aria-hidden="true">
@@ -647,7 +1091,106 @@
           </div>
         </section>
 
-        <!-- ================= REAL ORDER FORM SECTION ================= -->
+        <!-- ================= 11. FAQ SECTION ================= -->
+        <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+          <div class="section-container">
+            <div class="section-heading-row reveal-on-scroll">
+              <svg class="heading-leaf" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+              <h2 class="section-title-dark" id="faq-heading">الأسئلة الشائعة</h2>
+              <svg class="heading-leaf heading-leaf-flip" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                <path d="M26 15C19 14 12 11 5 4C12 3 20 6 26 15Z" fill="#2E7D32" />
+                <path d="M18 14C12 15 6 13 2 9C7 8 13 9 18 14Z" fill="#66BB46" />
+              </svg>
+            </div>
+
+            <div class="faq-list reveal-on-scroll" id="faq-accordion">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-1">
+                  <span>كيف يمكنني طلب المنتجات؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-1" hidden>
+                  <p>يمكنك اختيار المنتجات وإضافة الكمية المطلوبة، ثم إرسال طلبك مباشرة عبر واتساب.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2">
+                  <span>ما هي أثمنة المنتجات؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-2" hidden>
+                  <p>تواصل معنا لمعرفة الأثمنة حسب المنتج والكمية والحجم المتوفر.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3">
+                  <span>هل توفرون التوصيل؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-3" hidden>
+                  <p>تواصل معنا لتأكيد إمكانية التوصيل إلى مدينتك وتكلفته.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4">
+                  <span>كم تستغرق مدة التوصيل؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-4" hidden>
+                  <p>يتم تحديد مدة التوصيل عند تأكيد الطلب عبر واتساب.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-5">
+                  <span>ما هي طرق الأداء المتوفرة؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-5" hidden>
+                  <p>يتم تأكيد طريقة الأداء مع فريق المزياني بيو عند مراجعة الطلب.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-6">
+                  <span>هل يمكن الشراء بالجملة؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-6" hidden>
+                  <p>يمكن للتجار وأصحاب المحلات التواصل معنا للاستفسار عن عروض وكميات الجملة.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-7">
+                  <span>هل تتوفر أحجام مختلفة للمنتجات؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-7" hidden>
+                  <p>تواصل معنا لمعرفة الأحجام المتوفرة لكل منتج.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-8">
+                  <span>كيف أحافظ على جودة المنتجات؟</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-ans-8" hidden>
+                  <p>اتبع تعليمات التخزين الموجودة على العبوة أو تواصل معنا لمعرفة التعليمات الخاصة بالمنتج.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12. IMPROVED ORDER FORM SECTION ================= -->
         <section class="order-section" id="order" aria-labelledby="order-heading">
           <!-- Moroccan Kasbah & Palm Sunset Decorative Backdrop -->
           <div class="order-kasbah-backdrop" aria-hidden="true">
@@ -660,25 +1203,11 @@
                 </linearGradient>
               </defs>
               <rect width="420" height="140" fill="url(#kasbahSky)" />
-              <!-- Left Kasbah Silhouette -->
-              <path
-                d="M0 140V84h14v-16h8v-6h6v6h10v16h12V62h10v-7h6v7h10v28h14v50H0z"
-                fill="#B88746"
-                opacity="0.72"
-              />
+              <path d="M0 140V84h14v-16h8v-6h6v6h10v16h12V62h10v-7h6v7h10v28h14v50H0z" fill="#B88746" opacity="0.72" />
               <rect x="20" y="90" width="4" height="7" fill="#704B1F" opacity="0.6" />
               <rect x="57" y="75" width="5" height="9" fill="#704B1F" opacity="0.6" />
-              <!-- Right Palm Oasis Silhouettes -->
-              <path
-                d="M365 140c2-24 6-46 11-64-9 4-16 11-22 19 4-12 11-21 20-26-10-3-20-1-28 5 7-9 18-13 29-11-7-9-17-13-27-12 10-7 23-6 33 2 2-10 8-19 16-25-4 9-5 19-3 28 9-7 21-10 31-8v92h-60z"
-                fill="#1D3E20"
-                opacity="0.75"
-              />
-              <path
-                d="M92 140c1-16 4-31 7-43-6 3-11 7-15 13 3-8 7-14 13-18-6-2-13 0-19 3 5-6 12-9 20-7-5-6-11-9-18-8 7-5 15-4 22 1 2-7 5-13 11-17-3 6-4 13-2 19 6-5 14-7 21-5v62H92z"
-                fill="#274E29"
-                opacity="0.62"
-              />
+              <path d="M365 140c2-24 6-46 11-64-9 4-16 11-22 19 4-12 11-21 20-26-10-3-20-1-28 5 7-9 18-13 29-11-7-9-17-13-27-12 10-7 23-6 33 2 2-10 8-19 16-25-4 9-5 19-3 28 9-7 21-10 31-8v92h-60z" fill="#1D3E20" opacity="0.75" />
+              <path d="M92 140c1-16 4-31 7-43-6 3-11 7-15 13 3-8 7-14 13-18-6-2-13 0-19 3 5-6 12-9 20-7-5-6-11-9-18-8 7-5 15-4 22 1 2-7 5-13 11-17-3 6-4 13-2 19 6-5 14-7 21-5v62H92z" fill="#274E29" opacity="0.62" />
             </svg>
           </div>
 
@@ -704,11 +1233,11 @@
                 <p class="order-subtitle">املأ البيانات التالية وسيتم التواصل معك لتأكيد الطلب.</p>
               </div>
 
-              <!-- Optional Cart Transfer Summary -->
+              <!-- Selected Products / Cart Review Summary -->
               <div class="order-cart-summary" id="order-cart-summary" hidden>
                 <div class="order-cart-summary-head">
-                  <span>المنتجات المختارة في السلة:</span>
-                  <button type="button" class="order-cart-edit-btn" id="open-cart-from-form">تعديل السلة</button>
+                  <span>ملخص المنتجات في السلة:</span>
+                  <button type="button" class="order-cart-edit-btn" id="open-cart-from-form">تعديل أو حذف</button>
                 </div>
                 <ul class="order-cart-list" id="order-cart-list"></ul>
               </div>
@@ -777,13 +1306,25 @@
                         <option value="زيت الزيتون">زيت الزيتون</option>
                         <option value="زيت الأركان">زيت الأركان</option>
                         <option value="التمور">التمور</option>
-                        <option value="خلطة التستوستيرون">خلطة التستوستيرون</option>
-                        <option value="خلطة بومزوي - مكمل عشبي طبيعي">خلطة بومزوي (مكمل عشبي طبيعي)</option>
-                        <option value="أملو باللوز">أملو باللوز</option>
-                        <option value="مكسرات بالعسل">مكسرات بالعسل</option>
-                        <option value="مكمل غذائي طبيعي">مكمل غذائي طبيعي</option>
                         <option value="أملو">أملو</option>
+                        <option value="أملو باللوز">أملو باللوز</option>
                         <option value="المكسرات">المكسرات</option>
+                        <option value="المكسرات بالعسل">المكسرات بالعسل</option>
+                        <option value="خلطة التستوستيرون">خلطة التستوستيرون</option>
+                        <option value="خلطة بومزوي">خلطة بومزوي</option>
+                        <option value="مكمل غذائي طبيعي">مكمل غذائي طبيعي</option>
+                        <option value="شمع العسل الطبيعي">شمع العسل الطبيعي</option>
+                        <option value="عسل الزعتر">عسل الزعتر</option>
+                        <option value="عسل الدغموس">عسل الدغموس</option>
+                        <option value="عسل البرتقال">عسل البرتقال</option>
+                        <option value="عسل الأعشاب">عسل الأعشاب</option>
+                        <option value="عسل الخروب">عسل الخروب</option>
+                        <option value="عسل الشوكيات">عسل الشوكيات</option>
+                        <option value="حبوب اللقاح">حبوب اللقاح</option>
+                        <option value="الزعفران">الزعفران</option>
+                        <option value="تمر المجهول">تمر المجهول</option>
+                        <option value="أملو بزريعة اليقطين">أملو بزريعة اليقطين</option>
+                        <option value="أملو باللوز والزيت البلدية">أملو باللوز والزيت البلدية</option>
                         <option value="منتجات أخرى">منتجات أخرى</option>
                         <option value="طلب بالجملة">طلب بالجملة</option>
                       </select>
@@ -847,6 +1388,19 @@
                   />
                 </div>
 
+                <!-- الحجم أو الوزن (يظهر تلقائياً عند توفر أحجام مؤكدة للمنتج المختار) -->
+                <div class="form-field form-field-full" id="order-variant-wrap" hidden>
+                  <label for="order-variant" class="field-label">الحجم أو الوزن</label>
+                  <div class="input-wrap select-wrap">
+                    <select id="order-variant" name="variant" class="form-control form-select form-control-plain">
+                      <option value="">حسب التوفر (يؤكد عبر واتساب)</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 8 10 12 14 8" />
+                    </svg>
+                  </div>
+                </div>
+
                 <!-- الكمية -->
                 <div class="qty-row">
                   <label for="order-qty" class="field-label qty-label">
@@ -869,16 +1423,35 @@
                   </div>
                 </div>
 
-                <!-- العنوان أو ملاحظات إضافية -->
+                <!-- العنوان -->
                 <div class="form-field form-field-full">
-                  <label for="order-notes" class="field-label">العنوان أو ملاحظات إضافية</label>
+                  <label for="customer-address" class="field-label">العنوان</label>
+                  <input
+                    type="text"
+                    id="customer-address"
+                    name="address"
+                    class="form-control form-control-plain"
+                    placeholder="الحي، الشارع أو نقطة الالتقاء (اختياري)"
+                    autocomplete="street-address"
+                  />
+                </div>
+
+                <!-- ملاحظات إضافية -->
+                <div class="form-field form-field-full">
+                  <label for="order-notes" class="field-label">ملاحظات إضافية</label>
                   <textarea
                     id="order-notes"
                     name="notes"
                     rows="2"
                     class="form-control form-textarea"
-                    placeholder="العنوان أو أي ملاحظات إضافية حول الطلب (اختياري)"
+                    placeholder="أي ملاحظات إضافية حول الحجم أو الطلب (اختياري)"
                   ></textarea>
+                </div>
+
+                <!-- Live Pre-Submit Order Review -->
+                <div class="order-live-review" id="order-live-review" hidden>
+                  <div class="order-live-review-title">مراجعة سريعة للطلب قبل الإرسال:</div>
+                  <div class="order-live-review-body" id="order-live-review-body"></div>
                 </div>
 
                 <div class="form-error" id="form-error" role="alert" aria-live="assertive" hidden></div>
@@ -894,7 +1467,7 @@
 
                 <div class="whatsapp-ready-box" id="whatsapp-ready-box" hidden>
                   <p class="whatsapp-ready-text">
-                    تم تجهيز رسالة طلبك. اضغط على الزر أدناه لإرسالها عبر واتساب مباشرة إلى المزياني بيو:
+                    تم تجهيز رسالة طلبك. اضغط على الزر أدناه لإرسالها يدوياً عبر واتساب إلى فريق المزياني بيو لتأكيد التوفر والثمن:
                   </p>
                   <a
                     href="https://wa.me/212666634676"
@@ -913,7 +1486,7 @@
       </div>
     </main>
 
-    <!-- ================= FOOTER ================= -->
+    <!-- ================= 13. FOOTER ================= -->
     <footer class="site-footer" id="contact">
       <!-- Moroccan Golden Corner Ornaments -->
       <svg class="footer-ornament footer-ornament-right" viewBox="0 0 90 90" fill="none" aria-hidden="true">
@@ -937,7 +1510,7 @@
           <span class="footer-brand-ar">المزياني بيو</span>
         </div>
 
-        <a href="tel:+212666634676" class="footer-phone-link" dir="ltr">
+        <a href="tel:+212666634676" class="footer-phone-link" dir="ltr" data-track-phone="footer">
           <span class="footer-phone-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z" />
@@ -952,6 +1525,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="footer-pill-btn footer-whatsapp-btn"
+            data-track-wa="footer"
           >
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
@@ -1010,17 +1584,21 @@
           </a>
         </div>
 
-        <p class="footer-copy">© 2026 المزياني بيو - ELMEZYANY BIO</p>
+        <div class="footer-legal-row">
+          <button type="button" class="footer-privacy-link" id="open-privacy-btn">سياسة الخصوصية</button>
+          <span aria-hidden="true">·</span>
+          <p class="footer-copy">© 2026 المزياني بيو - ELMEZYANY BIO</p>
+        </div>
       </div>
     </footer>
 
-    <!-- ================= FIXED MOBILE BOTTOM BAR ================= -->
+    <!-- ================= 14. FIXED MOBILE CONTACT BAR ================= -->
     <div class="mobile-bottom-bar" role="region" aria-label="تواصل سريع">
-      <a href="tel:+212666634676" class="bottom-bar-btn bottom-bar-call">
+      <a href="tel:+212666634676" class="bottom-bar-btn bottom-bar-call" data-track-phone="mobile_bar">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a1 1 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z" />
         </svg>
-        <span>اتصل بنا</span>
+        <span>اتصل</span>
       </a>
 
       <a
@@ -1028,24 +1606,63 @@
         target="_blank"
         rel="noopener noreferrer"
         class="bottom-bar-btn bottom-bar-wa"
+        data-track-wa="mobile_bar"
       >
         <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2C6.53 2 2.05 6.47 2.05 11.98c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.27h.01c5.51 0 9.98-4.47 9.99-9.98A9.97 9.97 0 0 0 12.04 2Zm5.8 14.16c-.24.69-1.42 1.32-1.97 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.41Z" />
         </svg>
-        <span>تواصل عبر واتساب</span>
+        <span>واتساب</span>
       </a>
+
+      <button
+        type="button"
+        class="bottom-bar-btn bottom-bar-cart"
+        id="mobile-bar-cart-btn"
+        aria-label="عرض سلة التسوق"
+      >
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5" />
+          <circle cx="18" cy="20" r="1.5" />
+          <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.48 1.2h9.6a1.5 1.5 0 0 0 1.45-1.12l1.52-6.13H6.2" />
+        </svg>
+        <span>السلة</span>
+        <span class="bottom-bar-badge tabular-nums" id="mobile-bar-cart-badge">0</span>
+      </button>
     </div>
 
-    <!-- ================= PRODUCT DETAILS MODAL ================= -->
-    <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
-      <div class="modal-card">
+    <!-- ================= IMPROVED PRODUCT DETAILS MODAL ================= -->
+    <div class="modal-backdrop modal-sheet-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
+      <div class="modal-card modal-sheet-card">
         <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="إغلاق نافذة المنتج">×</button>
-        <div class="modal-media">
+        <button type="button" class="modal-media-btn" id="modal-zoom-btn" aria-label="تكبير صورة المنتج">
           <img id="modal-product-img" src="./assets/images/product-honey.webp" alt="" referrerpolicy="no-referrer" />
-        </div>
+          <span class="modal-zoom-hint" aria-hidden="true">تكبير الصورة</span>
+        </button>
+
         <div class="modal-body">
+          <div class="modal-category-kicker" id="modal-product-category"></div>
           <h3 class="modal-title" id="modal-product-title">العسل الحر</h3>
           <p class="modal-desc" id="modal-product-desc">عسل حر طبيعي.</p>
+
+          <div class="modal-price-box" id="modal-price-box">
+            <span class="modal-price-current" id="modal-price-current">تواصل معنا لمعرفة الثمن</span>
+            <span class="modal-price-prev" id="modal-price-prev" hidden></span>
+            <span class="modal-availability" id="modal-availability" hidden></span>
+          </div>
+
+          <div class="modal-extra-block" id="modal-ingredients-block" hidden>
+            <strong class="modal-extra-label">المكونات:</strong>
+            <span id="modal-ingredients-text"></span>
+          </div>
+
+          <div class="modal-variants-block" id="modal-variants-block">
+            <span class="modal-variants-label">الأحجام والأنواع المتوفرة:</span>
+            <div class="modal-variants-chips" id="modal-variants-chips"></div>
+            <p class="modal-variants-note" id="modal-variants-note" hidden>
+              تواصل معنا لمعرفة الأحجام والأوزان المتوفرة لهذا المنتج.
+            </p>
+            <p class="modal-packaging-ref" id="modal-packaging-ref" hidden></p>
+          </div>
 
           <div class="modal-qty-row">
             <span class="modal-qty-label">الكمية:</span>
@@ -1061,8 +1678,53 @@
               أضف إلى السلة
             </button>
             <button type="button" class="btn btn-green-solid modal-action-btn" id="modal-order-now">
-              اطلب هذا المنتج الآن
+              اطلب عبر واتساب
             </button>
+          </div>
+
+          <button type="button" class="modal-form-link-btn" id="modal-fill-form-btn">
+            أو تعبئة نموذج الطلب مباشرة
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Enlargement Lightbox -->
+    <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة مكبرة" hidden>
+      <button type="button" class="lightbox-close-btn" id="lightbox-close-btn" aria-label="إغلاق تكبير الصورة">×</button>
+      <img id="lightbox-img" src="./assets/images/product-honey.webp" alt="" class="lightbox-img" referrerpolicy="no-referrer" />
+    </div>
+
+    <!-- ================= PRIVACY POLICY & CONSENT MODAL ================= -->
+    <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" hidden>
+      <div class="modal-card privacy-modal-card">
+        <button type="button" class="modal-close-btn" id="privacy-close-btn" aria-label="إغلاق سياسة الخصوصية">×</button>
+        <div class="privacy-modal-body">
+          <h3 class="modal-title" id="privacy-modal-title">سياسة الخصوصية</h3>
+          <div class="privacy-content">
+            <h4>1. المعلومات المدخلة في نموذج الطلب</h4>
+            <p>
+              يجمع نموذج الطلب الاسم الكامل، رقم الهاتف، المدينة، العنوان والملاحظات فقط لتجهيز رسالة طلبك وإرسالها مباشرة عند ضغطك نحو تطبيق واتساب للتواصل مع فريق المزياني بيو. لا يتم إرسال بيانات النموذج إلى أي خادم خارجي.
+            </p>
+            <h4>2. تخزين سلة التسوق</h4>
+            <p>
+              يتم حفظ منتجات وكميات سلة التسوق محلياً في متصفحك عبر <code>localStorage</code> لتسهيل متابعة التسوق دون فقدان اختيارك عند تحديث الصفحة.
+            </p>
+            <h4>3. أدوات التحليلات والإعلانات الاختيارية</h4>
+            <p>
+              التتبع التسويقي والتحليلي الاختياري (مثل Google Analytics أو Meta Pixel أو TikTok Pixel) معطل افتراضياً ولا يرسل أي أسماء أو أرقام هواتف أو عناوين أو اهتمامات صحية حساسة، ولا يتم تفعيله إلا في حال تزويده بمعرفات صالحة وبعد موافقتك الصريحة.
+            </p>
+            <h4>4. التواصل لطلبات الخصوصية</h4>
+            <p>
+              لأي استفسار حول الخصوصية أو حذف بيانات محادثاتك، يمكنك التواصل معنا على الرقم:
+              <a href="tel:+212666634676" dir="ltr" class="privacy-phone-link">0666634676</a>
+            </p>
+          </div>
+          <div class="privacy-consent-box">
+            <label class="consent-toggle-row" for="consent-analytics-toggle">
+              <input type="checkbox" id="consent-analytics-toggle" />
+              <span>السماح بقياسات الأداء والتحليلات الاختيارية عند توفرها</span>
+            </label>
           </div>
         </div>
       </div>
@@ -1082,11 +1744,14 @@
 
       <div class="cart-drawer-footer" id="cart-drawer-footer" hidden>
         <div class="cart-summary-line">
-          <span>مجموع المنتجات المختارة:</span>
+          <span>مجموع القطع المختارة:</span>
           <strong class="tabular-nums" id="cart-total-qty">0</strong>
         </div>
+        <div class="cart-price-status" id="cart-price-status">
+          يتم تأكيد الأثمنة عبر واتساب عند مراجعة الطلب
+        </div>
         <button type="button" class="btn btn-gold cart-checkout-btn" id="cart-transfer-btn">
-          نقل المنتجات إلى نموذج الطلب
+          إتمام الطلب
         </button>
         <button type="button" class="cart-clear-btn" id="cart-clear-btn">إفراغ السلة</button>
       </div>

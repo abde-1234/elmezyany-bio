@@ -1,83 +1,489 @@
 /* =========================================================
    ELMEZYANY BIO | المزياني بيو
-   Vanilla JavaScript — Cart, Product Modal, Menu & WhatsApp Order
+   Phase 02 Vanilla JavaScript — Centralized Catalog, Filtering,
+   Modal + Lightbox, Persistent Cart, Packs, Wholesale, FAQ,
+   Order Form Review, Privacy Consent & Optional Analytics
    ========================================================= */
 
-const WHATSAPP_NUMBER = '212666634676';
-const CART_STORAGE_KEY = 'elmezyany_bio_cart_v1';
+const SITE_CONFIG = {
+  whatsappNumber: '212666634676',
+  displayPhone: '0666634676',
+  canonicalBaseUrl: 'https://elmezyany-bio-murex.vercel.app',
+  cartStorageKey: 'elmezyany_bio_cart_v1',
+  consentStorageKey: 'elmezyany_bio_tracking_consent_v1',
+};
 
-const PRODUCTS = {
-  honey: {
+/* Optional analytics — disabled by default until valid IDs AND user consent exist */
+const TRACKING_CONFIG = {
+  enabled: false,
+  metaPixelId: '',
+  ga4MeasurementId: '',
+  tiktokPixelId: '',
+};
+
+/* Centralized product catalog — source of truth for filters, modal, cart, and form.
+   Keep priceMad, previousPriceMad, weights, volumes, variants, ingredients,
+   and availabilityStatus null/empty until owner-verified data is confirmed. */
+const CATALOG_PRODUCTS = [
+  {
     id: 'honey',
     name: 'العسل الحر',
+    orderValue: 'العسل الحر',
+    category: 'honey',
+    categoryLabel: 'العسل',
     desc: 'عسل حر طبيعي.',
     image: './assets/images/product-honey.webp',
+    alt: 'العسل الحر الطبيعي المغربي مع قرص الشمع',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  'olive-oil': {
+  {
     id: 'olive-oil',
     name: 'زيت الزيتون',
+    orderValue: 'زيت الزيتون',
+    category: 'oils',
+    categoryLabel: 'الزيوت',
     desc: 'زيت زيتون بلدي.',
     image: './assets/images/product-olive-oil.webp',
+    alt: 'زيت الزيتون المغربي البلدي في قنينة زجاجية مع حبات الزيتون',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  'argan-oil': {
+  {
     id: 'argan-oil',
     name: 'زيت الأركان',
+    orderValue: 'زيت الأركان',
+    category: 'oils',
+    categoryLabel: 'الزيوت',
     desc: 'زيت أركان طبيعي.',
     image: './assets/images/product-argan-oil.webp',
+    alt: 'زيت الأركان المغربي الطبيعي مع ثمار الأركان',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  dates: {
+  {
     id: 'dates',
     name: 'التمور',
+    orderValue: 'التمور',
+    category: 'dates',
+    categoryLabel: 'التمور',
     desc: 'تمور فاخرة ومنتجات طبيعية أخرى.',
     image: './assets/images/product-dates.webp',
+    alt: 'تمور مغربية فاخرة في وعاء خشبي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  'testosterone-mix': {
-    id: 'testosterone-mix',
-    name: 'خلطة التستوستيرون',
-    desc: 'خلطة طبيعية مميزة بمكونات مختارة بعناية.',
-    image: './assets/images/product-testosterone.webp',
+  {
+    id: 'amlou',
+    name: 'أملو',
+    orderValue: 'أملو',
+    category: 'amlou',
+    categoryLabel: 'أملو',
+    desc: 'أملو مغربي طبيعي بمذاق تقليدي أصيل.',
+    image: './assets/images/product-amlou.webp',
+    alt: 'أملو مغربي طبيعي من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  'herbal-digestive': {
-    id: 'herbal-digestive',
-    name: 'خلطة بومزوي',
-    orderValue: 'خلطة بومزوي - مكمل عشبي طبيعي',
-    desc: 'مكمل طبيعي بمكونات نباتية مختارة.',
-    image: './assets/images/product-digestive.webp',
-  },
-  'amlou-almond': {
+  {
     id: 'amlou-almond',
     name: 'أملو باللوز',
+    orderValue: 'أملو باللوز',
+    category: 'amlou',
+    categoryLabel: 'أملو',
     desc: 'أملو باللوز 100% طبيعي بمذاق أصيل.',
     image: './assets/images/product-amlou.webp',
+    alt: 'أملو باللوز طبيعي من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  'honey-nuts': {
+  {
+    id: 'nuts',
+    name: 'المكسرات',
+    orderValue: 'المكسرات',
+    category: 'nuts',
+    categoryLabel: 'المكسرات',
+    desc: 'مكسرات وبذور طبيعية مختارة بعناية.',
+    image: './assets/images/product-nuts.webp',
+    alt: 'مكسرات ولوز وبذور طبيعية من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
     id: 'honey-nuts',
-    name: 'مكسرات بالعسل',
+    name: 'المكسرات بالعسل',
+    orderValue: 'المكسرات بالعسل',
+    category: 'nuts',
+    categoryLabel: 'المكسرات',
     desc: 'مزيج طبيعي من العسل والمكسرات المختارة.',
     image: './assets/images/product-honey-nuts.webp',
+    alt: 'المكسرات بالعسل الحر من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
   },
-  'natural-supplement': {
+  {
+    id: 'testosterone-mix',
+    name: 'خلطة التستوستيرون',
+    orderValue: 'خلطة التستوستيرون',
+    category: 'blends',
+    categoryLabel: 'الخلطات والمكملات',
+    desc: 'خلطة طبيعية مميزة بمكونات مختارة بعناية.',
+    image: './assets/images/product-testosterone.webp',
+    alt: 'خلطة التستوستيرون الطبيعية من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: true,
+  },
+  {
+    id: 'herbal-digestive',
+    name: 'خلطة بومزوي',
+    orderValue: 'خلطة بومزوي',
+    category: 'blends',
+    categoryLabel: 'الخلطات والمكملات',
+    desc: 'مكمل طبيعي بمكونات نباتية مختارة.',
+    image: './assets/images/product-digestive.webp',
+    alt: 'خلطة بومزوي مكمل عشبي طبيعي من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: true,
+  },
+  {
     id: 'natural-supplement',
     name: 'مكمل غذائي طبيعي',
+    orderValue: 'مكمل غذائي طبيعي',
+    category: 'blends',
+    categoryLabel: 'الخلطات والمكملات',
     desc: 'مكمل غذائي طبيعي لدعم النشاط والحيوية.',
     image: './assets/images/product-supplement.webp',
+    alt: 'مكمل غذائي طبيعي مع اللوز والعسل من المزياني بيو',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: true,
   },
-};
+  {
+    id: 'honeycomb',
+    name: 'شمع العسل الطبيعي',
+    orderValue: 'شمع العسل الطبيعي',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'أقراص شمع العسل من خيرات النحل.',
+    image: './assets/images/honeycomb.webp',
+    alt: 'أقراص شمع العسل الطبيعي من خيرات النحل',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'thyme-honey',
+    name: 'عسل الزعتر',
+    orderValue: 'عسل الزعتر',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'عسل الزعتر بمذاقه المميز.',
+    image: './assets/images/thyme-honey.webp',
+    alt: 'برطمان عسل الزعتر الطبيعي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: 'مرجع العبوة الظاهرة في الصورة: 1 كلغ (تأكد من التوفر والأحجام عبر واتساب)',
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'euphorbia-honey',
+    name: 'عسل الدغموس',
+    orderValue: 'عسل الدغموس',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'عسل الدغموس بمذاق غني ومميز.',
+    image: './assets/images/euphorbia-honey.webp',
+    alt: 'برطمان عسل الدغموس الطبيعي المغربي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: 'مرجع العبوة الظاهرة في الصورة: 1 كلغ (تأكد من التوفر والأحجام عبر واتساب)',
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'orange-honey',
+    name: 'عسل البرتقال',
+    orderValue: 'عسل البرتقال',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'عسل البرتقال بمذاقه المميز.',
+    image: './assets/images/orange-honey.webp',
+    alt: 'عبوة عسل البرتقال الطبيعي مع ثمار البرتقال',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: 'مرجع العبوة الظاهرة في الصورة: 1 كلغ (تأكد من التوفر والأحجام عبر واتساب)',
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'herbal-honey',
+    name: 'عسل الأعشاب',
+    orderValue: 'عسل الأعشاب',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'عسل الأعشاب بمذاق مميز.',
+    image: './assets/images/herbal-honey.webp',
+    alt: 'برطمان عسل الأعشاب الطبيعي داخل إطار خشبي سداسي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: 'مرجع العبوة الظاهرة في الصورة: 1 كلغ (تأكد من التوفر والأحجام عبر واتساب)',
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'carob-honey',
+    name: 'عسل الخروب',
+    orderValue: 'عسل الخروب',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'عسل الخروب بمذاق غني.',
+    image: './assets/images/carob-honey.webp',
+    alt: 'عبوة عسل الخروب بغطاء برتقالي داخل رف سداسي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'thistle-honey',
+    name: 'عسل الشوكيات',
+    orderValue: 'عسل الشوكيات',
+    category: 'honey',
+    categoryLabel: 'العسل',
+    desc: 'عسل الشوكيات بمذاقه الخاص.',
+    image: './assets/images/thistle-honey.webp',
+    alt: 'برطمان عسل الشوكيات الطبيعي مع أزهار الشوك',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'bee-pollen',
+    name: 'حبوب اللقاح',
+    orderValue: 'حبوب اللقاح',
+    category: 'bee-products',
+    categoryLabel: 'منتجات النحل',
+    desc: 'حبوب اللقاح من منتجات النحل.',
+    image: './assets/images/bee-pollen.webp',
+    alt: 'حبوب اللقاح الطبيعية في برطمان زجاجي بغطاء ذهبي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'saffron',
+    name: 'الزعفران',
+    orderValue: 'الزعفران',
+    category: 'saffron',
+    categoryLabel: 'الزعفران',
+    desc: 'زعفران بخيوط حمراء ومذاق مميز.',
+    image: './assets/images/saffron.webp',
+    alt: 'علب شفافة مملوءة بخيوط الزعفران الحمراء على طاولة المتجر',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'medjool-dates',
+    name: 'تمر المجهول',
+    orderValue: 'تمر المجهول',
+    category: 'dates',
+    categoryLabel: 'التمور',
+    desc: 'تمر المجهول بتعبئة عملية ومذاق مميز.',
+    image: './assets/images/medjool-dates.webp',
+    alt: 'تمور المجهول في العلبة المغربية الصفراء والبيضاء',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: 'مرجع العبوة الظاهرة في الصورة: 1 كلغ (تأكد من التوفر والأحجام عبر واتساب)',
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'pumpkin-seed-amlou',
+    name: 'أملو بزريعة اليقطين',
+    orderValue: 'أملو بزريعة اليقطين',
+    category: 'amlou',
+    categoryLabel: 'أملو',
+    desc: 'أملو بزريعة اليقطين بمذاق مميز.',
+    image: './assets/images/pumpkin-seed-amlou.webp',
+    alt: 'برطمان أملو بزريعة اليقطين بغطاء ذهبي داخل رف خشبي',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+  {
+    id: 'almond-traditional-oil-amlou',
+    name: 'أملو باللوز والزيت البلدية',
+    orderValue: 'أملو باللوز والزيت البلدية',
+    category: 'amlou',
+    categoryLabel: 'أملو',
+    desc: 'أملو باللوز والزيت البلدية بمذاق أصيل.',
+    image: './assets/images/almond-traditional-oil-amlou.webp',
+    alt: 'برطمان أملو باللوز وزيت البلدية من المزياني بيو مع اللوز وقنينة زيت',
+    priceMad: null,
+    previousPriceMad: null,
+    weights: [],
+    volumes: [],
+    variants: [],
+    packagingRef: null,
+    ingredients: null,
+    availabilityStatus: null,
+    isSensitiveInterest: false,
+  },
+];
+
+const PRODUCTS_BY_ID = Object.fromEntries(CATALOG_PRODUCTS.map((item) => [item.id, item]));
+const CATALOG_COUNT = CATALOG_PRODUCTS.length;
+
+/* Prepared container for verified approved customer reviews only.
+   Section stays hidden in DOM while empty. */
+const VERIFIED_REVIEWS = [];
 
 /* ---------------- State ---------------- */
 let cart = loadCart();
+let activeCategory = 'all';
+let searchQuery = '';
 let activeModalProductId = null;
+let selectedModalVariant = '';
 let modalQty = 1;
 let toastTimer = null;
+let trackingScriptsInitialized = false;
 
+/* ---------------- Storage Helpers ---------------- */
 function loadCart() {
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const raw = localStorage.getItem(SITE_CONFIG.cartStorageKey);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed)
-      ? parsed.filter((item) => item && item.id && PRODUCTS[item.id] && Number(item.qty) > 0)
-      : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item) => item && item.id && PRODUCTS_BY_ID[item.id] && Number(item.qty) > 0)
+      .map((item) => ({
+        id: item.id,
+        qty: Math.min(999, Math.max(1, Math.round(Number(item.qty)))),
+        variant: typeof item.variant === 'string' ? item.variant.trim() : '',
+      }));
   } catch {
     return [];
   }
@@ -85,9 +491,161 @@ function loadCart() {
 
 function saveCart() {
   try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    localStorage.setItem(SITE_CONFIG.cartStorageKey, JSON.stringify(cart));
   } catch {
-    // Storage quota or private mode fallback
+    // Private browsing or quota fallback
+  }
+}
+
+function hasUserConsent() {
+  try {
+    return localStorage.getItem(SITE_CONFIG.consentStorageKey) === 'granted';
+  } catch {
+    return false;
+  }
+}
+
+function setUserConsent(granted) {
+  try {
+    localStorage.setItem(SITE_CONFIG.consentStorageKey, granted ? 'granted' : 'denied');
+  } catch {
+    // Ignore storage error
+  }
+  if (granted) {
+    initTrackingIfAllowed();
+  }
+}
+
+/* ---------------- Privacy-Safe Optional Analytics ---------------- */
+function isValidGa4Id(id) {
+  return /^G-[A-Z0-9]{6,14}$/i.test((id || '').trim());
+}
+
+function isValidPixelId(id) {
+  return /^[A-Z0-9]{8,24}$/i.test((id || '').trim());
+}
+
+function initTrackingIfAllowed() {
+  if (trackingScriptsInitialized || !TRACKING_CONFIG.enabled || !hasUserConsent()) {
+    return;
+  }
+
+  let injectedAny = false;
+
+  if (isValidGa4Id(TRACKING_CONFIG.ga4MeasurementId)) {
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(TRACKING_CONFIG.ga4MeasurementId)}`;
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', TRACKING_CONFIG.ga4MeasurementId, { anonymize_ip: true });
+    injectedAny = true;
+  }
+
+  if (isValidPixelId(TRACKING_CONFIG.metaPixelId)) {
+    /* eslint-disable */
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', TRACKING_CONFIG.metaPixelId);
+    injectedAny = true;
+  }
+
+  if (isValidPixelId(TRACKING_CONFIG.tiktokPixelId)) {
+    const ttScript = document.createElement('script');
+    ttScript.async = true;
+    ttScript.src = `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${encodeURIComponent(TRACKING_CONFIG.tiktokPixelId)}&lib=ttq`;
+    document.head.appendChild(ttScript);
+    injectedAny = true;
+  }
+
+  if (injectedAny) {
+    trackingScriptsInitialized = true;
+    trackEvent('PageView');
+  }
+}
+
+function sanitizeTrackingPayload(meta = {}) {
+  const safe = {};
+  const blockedKeys = new Set([
+    'name',
+    'fullname',
+    'customername',
+    'phone',
+    'telephone',
+    'mobile',
+    'address',
+    'city',
+    'notes',
+    'query',
+    'search_term',
+  ]);
+
+  Object.entries(meta).forEach(([key, value]) => {
+    if (blockedKeys.has(key.toLowerCase())) return;
+    if (value === null || value === undefined || value === '') return;
+    safe[key] = value;
+  });
+
+  if (safe.productId && PRODUCTS_BY_ID[safe.productId]?.isSensitiveInterest) {
+    delete safe.productId;
+    delete safe.productName;
+    safe.category = 'general';
+  }
+
+  return safe;
+}
+
+const SUPPORTED_TRACKING_EVENTS = new Set([
+  'PageView',
+  'ViewContent',
+  'ProductSearch',
+  'AddToCart',
+  'RemoveFromCart',
+  'InitiateCheckout',
+  'WhatsAppClick',
+  'WholesaleInquiry',
+  'PhoneClick',
+]);
+
+function trackEvent(eventName, meta = {}) {
+  if (!SUPPORTED_TRACKING_EVENTS.has(eventName)) return;
+  if (!TRACKING_CONFIG.enabled || !hasUserConsent()) return;
+  initTrackingIfAllowed();
+
+  const safeMeta = sanitizeTrackingPayload(meta);
+
+  if (typeof window.gtag === 'function' && isValidGa4Id(TRACKING_CONFIG.ga4MeasurementId)) {
+    window.gtag('event', eventName, safeMeta);
+  }
+  if (typeof window.fbq === 'function' && isValidPixelId(TRACKING_CONFIG.metaPixelId)) {
+    const standardMetaEvents = new Set(['PageView', 'ViewContent', 'AddToCart', 'InitiateCheckout']);
+    if (standardMetaEvents.has(eventName)) {
+      window.fbq('track', eventName, safeMeta);
+    } else {
+      window.fbq('trackCustom', eventName, safeMeta);
+    }
+  }
+  if (window.ttq && typeof window.ttq.track === 'function' && isValidPixelId(TRACKING_CONFIG.tiktokPixelId)) {
+    window.ttq.track(eventName, safeMeta);
   }
 }
 
@@ -96,39 +654,79 @@ const menuToggleBtn = document.getElementById('menu-toggle-btn');
 const mobileNav = document.getElementById('mobile-nav');
 const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
+const categoryTabsContainer = document.getElementById('category-tabs');
+const searchInput = document.getElementById('product-search-input');
+const searchClearBtn = document.getElementById('product-search-clear');
+const productsGrid = document.getElementById('products-grid');
+const productsEmptyState = document.getElementById('products-empty-state');
+const resetCatalogFiltersBtn = document.getElementById('reset-catalog-filters');
+
 const cartToggleBtn = document.getElementById('cart-toggle-btn');
+const mobileBarCartBtn = document.getElementById('mobile-bar-cart-btn');
 const cartBadge = document.getElementById('cart-badge');
+const mobileBarCartBadge = document.getElementById('mobile-bar-cart-badge');
 const cartDrawer = document.getElementById('cart-drawer');
 const cartBackdrop = document.getElementById('cart-backdrop');
 const cartCloseBtn = document.getElementById('cart-close-btn');
 const cartItemsContainer = document.getElementById('cart-items-container');
 const cartDrawerFooter = document.getElementById('cart-drawer-footer');
 const cartTotalQtyEl = document.getElementById('cart-total-qty');
+const cartPriceStatusEl = document.getElementById('cart-price-status');
 const cartTransferBtn = document.getElementById('cart-transfer-btn');
 const cartClearBtn = document.getElementById('cart-clear-btn');
 
 const productModal = document.getElementById('product-modal');
 const modalCloseBtn = document.getElementById('modal-close-btn');
+const modalZoomBtn = document.getElementById('modal-zoom-btn');
 const modalImg = document.getElementById('modal-product-img');
+const modalCategoryKicker = document.getElementById('modal-product-category');
 const modalTitle = document.getElementById('modal-product-title');
 const modalDesc = document.getElementById('modal-product-desc');
+const modalPriceCurrent = document.getElementById('modal-price-current');
+const modalPricePrev = document.getElementById('modal-price-prev');
+const modalAvailability = document.getElementById('modal-availability');
+const modalIngredientsBlock = document.getElementById('modal-ingredients-block');
+const modalIngredientsText = document.getElementById('modal-ingredients-text');
+const modalVariantsChips = document.getElementById('modal-variants-chips');
+const modalVariantsNote = document.getElementById('modal-variants-note');
+const modalPackagingRef = document.getElementById('modal-packaging-ref');
 const modalQtyVal = document.getElementById('modal-qty-val');
 const modalQtyPlus = document.getElementById('modal-qty-plus');
 const modalQtyMinus = document.getElementById('modal-qty-minus');
 const modalAddToCartBtn = document.getElementById('modal-add-to-cart');
 const modalOrderNowBtn = document.getElementById('modal-order-now');
+const modalFillFormBtn = document.getElementById('modal-fill-form-btn');
+
+const imageLightbox = document.getElementById('image-lightbox');
+const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+const lightboxImg = document.getElementById('lightbox-img');
+
+const privacyModal = document.getElementById('privacy-modal');
+const openPrivacyBtn = document.getElementById('open-privacy-btn');
+const privacyCloseBtn = document.getElementById('privacy-close-btn');
+const consentAnalyticsToggle = document.getElementById('consent-analytics-toggle');
+
+const reviewsSection = document.getElementById('reviews');
+const reviewsCarousel = document.getElementById('reviews-carousel');
+const wholesaleInquiryBtn = document.getElementById('wholesale-inquiry-btn');
+const faqAccordion = document.getElementById('faq-accordion');
 
 const orderForm = document.getElementById('whatsapp-order-form');
 const customerNameInput = document.getElementById('customer-name');
 const customerPhoneInput = document.getElementById('customer-phone');
 const orderProductSelect = document.getElementById('order-product');
+const orderVariantWrap = document.getElementById('order-variant-wrap');
+const orderVariantSelect = document.getElementById('order-variant');
 const customerCitySelect = document.getElementById('customer-city');
 const customCityWrap = document.getElementById('custom-city-wrap');
 const customCityInput = document.getElementById('custom-city-input');
 const orderQtyInput = document.getElementById('order-qty');
 const qtyPlusBtn = document.getElementById('qty-plus');
 const qtyMinusBtn = document.getElementById('qty-minus');
+const customerAddressInput = document.getElementById('customer-address');
 const orderNotesInput = document.getElementById('order-notes');
+const orderLiveReview = document.getElementById('order-live-review');
+const orderLiveReviewBody = document.getElementById('order-live-review-body');
 const formErrorEl = document.getElementById('form-error');
 const whatsappReadyBox = document.getElementById('whatsapp-ready-box');
 const whatsappDirectLink = document.getElementById('whatsapp-direct-link');
@@ -138,7 +736,7 @@ const orderCartList = document.getElementById('order-cart-list');
 const openCartFromFormBtn = document.getElementById('open-cart-from-form');
 const toastBanner = document.getElementById('toast-banner');
 
-/* ---------------- Toast Helper ---------------- */
+/* ---------------- Utility Helpers ---------------- */
 function showToast(message) {
   if (!toastBanner) return;
   toastBanner.textContent = message;
@@ -149,7 +747,55 @@ function showToast(message) {
   }, 2600);
 }
 
-/* ---------------- Smooth Scrolling & Mobile Menu ---------------- */
+function normalizeArabic(text) {
+  return String(text || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ');
+}
+
+function getProductOptionsList(product) {
+  if (!product) return [];
+  return [...(product.weights || []), ...(product.volumes || []), ...(product.variants || [])].filter(Boolean);
+}
+
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function openExternalLink(url) {
+  const tempLink = document.createElement('a');
+  tempLink.href = url;
+  tempLink.target = '_blank';
+  tempLink.rel = 'noopener noreferrer';
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  tempLink.remove();
+}
+
+function syncBodyScrollLock() {
+  const anyOverlayOpen =
+    (productModal && !productModal.hidden) ||
+    (imageLightbox && !imageLightbox.hidden) ||
+    (privacyModal && !privacyModal.hidden) ||
+    (cartDrawer && !cartDrawer.hidden);
+  document.body.classList.toggle('modal-open', Boolean(anyOverlayOpen));
+}
+
+function buildWhatsAppUrl(lines) {
+  const encodedMessage = encodeURIComponent(lines.join('\n'));
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+}
+
+/* ---------------- Mobile Menu & Anchor Scroll ---------------- */
 function closeMobileMenu() {
   if (!mobileNav || !menuToggleBtn) return;
   mobileNav.hidden = true;
@@ -165,9 +811,7 @@ if (menuToggleBtn && mobileNav) {
 }
 
 mobileNavLinks.forEach((link) => {
-  link.addEventListener('click', () => {
-    closeMobileMenu();
-  });
+  link.addEventListener('click', closeMobileMenu);
 });
 
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -182,58 +826,251 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
+/* ---------------- Centralized Catalog Synchronization ---------------- */
+function syncCatalogAndDropdownFromCentralData() {
+  const seenIds = new Set();
+  const uniqueCatalog = CATALOG_PRODUCTS.filter((item) => {
+    if (!item || !item.id || seenIds.has(item.id)) return false;
+    seenIds.add(item.id);
+    return true;
+  });
+
+  if (productsGrid) {
+    productsGrid.innerHTML = uniqueCatalog
+      .map(
+        (product, idx) => `
+          <article class="product-card${idx === uniqueCatalog.length - 1 && uniqueCatalog.length % 2 === 1 ? ' is-odd-last' : ''}" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.category)}">
+            <div class="product-card-body">
+              <div class="product-card-text">
+                <h3 class="product-title">${escapeHtml(product.name)}</h3>
+                <p class="product-desc">${escapeHtml(product.desc)}</p>
+              </div>
+              <button type="button" class="product-btn" data-open-product="${escapeHtml(product.id)}">
+                <span>عرض المنتج</span>
+                <span class="arrow-glyph" aria-hidden="true">←</span>
+              </button>
+            </div>
+            <div class="product-media">
+              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt || product.name)}" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+            </div>
+          </article>
+        `
+      )
+      .join('');
+    productsGrid.setAttribute('data-catalog-count', String(uniqueCatalog.length));
+  }
+
+  if (orderProductSelect) {
+    const previousValue = orderProductSelect.value;
+    orderProductSelect.innerHTML = [
+      '<option value="">اختر المنتج</option>',
+      ...uniqueCatalog.map(
+        (product) =>
+          `<option value="${escapeHtml(product.orderValue || product.name)}">${escapeHtml(product.name)}</option>`
+      ),
+      '<option value="منتجات أخرى">منتجات أخرى</option>',
+      '<option value="طلب بالجملة">طلب بالجملة</option>',
+    ].join('');
+    if (previousValue) {
+      orderProductSelect.value = previousValue;
+    }
+  }
+}
+
+/* ---------------- Catalog Filtering & Search ---------------- */
+function applyCatalogFilters() {
+  if (!productsGrid) return;
+  const normalizedQuery = normalizeArabic(searchQuery);
+  const cards = Array.from(productsGrid.querySelectorAll('.product-card'));
+  const visibleCards = [];
+
+  cards.forEach((card) => {
+    card.classList.remove('is-odd-last');
+    const id = card.getAttribute('data-product-id');
+    const product = PRODUCTS_BY_ID[id];
+    if (!product) {
+      card.hidden = true;
+      return;
+    }
+
+    const matchesCategory = activeCategory === 'all' || product.category === activeCategory;
+    const searchableText = normalizeArabic(
+      `${product.name} ${product.desc} ${product.categoryLabel} ${getProductOptionsList(product).join(' ')}`
+    );
+    const matchesSearch = !normalizedQuery || searchableText.includes(normalizedQuery);
+
+    const visible = matchesCategory && matchesSearch;
+    card.hidden = !visible;
+    if (visible) {
+      visibleCards.push(card);
+    }
+  });
+
+  if (visibleCards.length % 2 === 1) {
+    visibleCards[visibleCards.length - 1].classList.add('is-odd-last');
+  }
+
+  if (productsEmptyState) {
+    productsEmptyState.hidden = visibleCards.length > 0;
+  }
+}
+
+if (categoryTabsContainer) {
+  categoryTabsContainer.addEventListener('click', (e) => {
+    const pill = e.target.closest('.category-pill');
+    if (!pill) return;
+    const nextCategory = pill.getAttribute('data-category') || 'all';
+    activeCategory = nextCategory;
+
+    categoryTabsContainer.querySelectorAll('.category-pill').forEach((tab) => {
+      const selected = tab === pill;
+      tab.classList.toggle('is-active', selected);
+      tab.setAttribute('aria-selected', String(selected));
+    });
+
+    applyCatalogFilters();
+  });
+}
+
+let searchTrackDebounce = null;
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    if (searchClearBtn) {
+      searchClearBtn.hidden = searchQuery.trim().length === 0;
+    }
+    applyCatalogFilters();
+
+    clearTimeout(searchTrackDebounce);
+    if (searchQuery.trim().length >= 2) {
+      searchTrackDebounce = setTimeout(() => {
+        trackEvent('ProductSearch', { category: activeCategory });
+      }, 650);
+    }
+  });
+}
+
+if (searchClearBtn && searchInput) {
+  searchClearBtn.addEventListener('click', () => {
+    searchQuery = '';
+    searchInput.value = '';
+    searchClearBtn.hidden = true;
+    applyCatalogFilters();
+    searchInput.focus();
+  });
+}
+
+if (resetCatalogFiltersBtn) {
+  resetCatalogFiltersBtn.addEventListener('click', () => {
+    activeCategory = 'all';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    if (searchClearBtn) searchClearBtn.hidden = true;
+    if (categoryTabsContainer) {
+      categoryTabsContainer.querySelectorAll('.category-pill').forEach((tab) => {
+        const isAll = tab.getAttribute('data-category') === 'all';
+        tab.classList.toggle('is-active', isAll);
+        tab.setAttribute('aria-selected', String(isAll));
+      });
+    }
+    applyCatalogFilters();
+  });
+}
+
 /* ---------------- Shopping Cart Logic ---------------- */
 function getTotalCartQty() {
   return cart.reduce((sum, item) => sum + item.qty, 0);
 }
 
-function addToCart(productId, qty = 1) {
-  if (!PRODUCTS[productId]) return;
-  const amount = Math.max(1, Number(qty) || 1);
-  const existing = cart.find((item) => item.id === productId);
+function getCartConfirmedTotalMad() {
+  if (cart.length === 0) return null;
+  let total = 0;
+  for (const item of cart) {
+    const product = PRODUCTS_BY_ID[item.id];
+    if (!product || typeof product.priceMad !== 'number') {
+      return null;
+    }
+    total += product.priceMad * item.qty;
+  }
+  return total;
+}
+
+function addToCart(productId, qty = 1, variant = '') {
+  const product = PRODUCTS_BY_ID[productId];
+  if (!product) return;
+  const amount = Math.max(1, Math.min(999, Number(qty) || 1));
+  const cleanVariant = (variant || '').trim();
+  const existing = cart.find((item) => item.id === productId && (item.variant || '') === cleanVariant);
+
   if (existing) {
-    existing.qty += amount;
+    existing.qty = Math.min(999, existing.qty + amount);
   } else {
-    cart.push({ id: productId, qty: amount });
+    cart.push({ id: productId, qty: amount, variant: cleanVariant });
+  }
+
+  saveCart();
+  renderCart();
+  updateOrderLiveReview();
+  trackEvent('AddToCart', {
+    productId: product.id,
+    productName: product.name,
+    category: product.category,
+    quantity: amount,
+  });
+  showToast(`تمت إضافة "${product.name}" إلى السلة`);
+}
+
+function updateCartItemQty(index, delta) {
+  if (index < 0 || index >= cart.length) return;
+  const item = cart[index];
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeCartItem(index);
+    return;
   }
   saveCart();
   renderCart();
-  showToast(`تمت إضافة "${PRODUCTS[productId].name}" إلى السلة`);
+  updateOrderLiveReview();
 }
 
-function updateCartItemQty(productId, delta) {
-  const idx = cart.findIndex((item) => item.id === productId);
-  if (idx === -1) return;
-  cart[idx].qty += delta;
-  if (cart[idx].qty <= 0) {
-    cart.splice(idx, 1);
+function removeCartItem(index) {
+  if (index < 0 || index >= cart.length) return;
+  const [removed] = cart.splice(index, 1);
+  saveCart();
+  renderCart();
+  updateOrderLiveReview();
+  if (removed) {
+    const product = PRODUCTS_BY_ID[removed.id];
+    trackEvent('RemoveFromCart', {
+      productId: removed.id,
+      productName: product ? product.name : undefined,
+      category: product ? product.category : undefined,
+    });
   }
-  saveCart();
-  renderCart();
-}
-
-function removeCartItem(productId) {
-  cart = cart.filter((item) => item.id !== productId);
-  saveCart();
-  renderCart();
 }
 
 function clearCart() {
   cart = [];
   saveCart();
   renderCart();
+  updateOrderLiveReview();
 }
 
 function renderCart() {
   const totalQty = getTotalCartQty();
-  if (cartBadge) {
-    cartBadge.textContent = String(totalQty);
-  }
-  if (cartTotalQtyEl) {
-    cartTotalQtyEl.textContent = String(totalQty);
+  if (cartBadge) cartBadge.textContent = String(totalQty);
+  if (mobileBarCartBadge) mobileBarCartBadge.textContent = String(totalQty);
+  if (cartTotalQtyEl) cartTotalQtyEl.textContent = String(totalQty);
+
+  const confirmedTotal = getCartConfirmedTotalMad();
+  if (cartPriceStatusEl) {
+    if (confirmedTotal !== null) {
+      cartPriceStatusEl.textContent = `المجموع المؤكد: ${confirmedTotal} درهم`;
+    } else {
+      cartPriceStatusEl.textContent = 'يتم تأكيد الأثمنة عبر واتساب عند مراجعة الطلب';
+    }
   }
 
-  // Update Order Form Cart Summary
   if (orderCartSummary && orderCartList) {
     if (cart.length === 0) {
       orderCartSummary.hidden = true;
@@ -242,43 +1079,64 @@ function renderCart() {
       orderCartSummary.hidden = false;
       orderCartList.innerHTML = cart
         .map((item) => {
-          const p = PRODUCTS[item.id];
-          return `<li>${p.name} × ${item.qty}</li>`;
+          const product = PRODUCTS_BY_ID[item.id];
+          const variantLabel = item.variant ? ` (${escapeHtml(item.variant)})` : '';
+          return `<li>${escapeHtml(product.name)}${variantLabel} × ${item.qty}</li>`;
         })
         .join('');
     }
   }
 
-  // Render Drawer Body
   if (!cartItemsContainer || !cartDrawerFooter) return;
   if (cart.length === 0) {
     cartItemsContainer.innerHTML = `
       <div class="cart-empty">
-        سلة المشتريات فارغة حالياً.<br />
-        اختر منتجاتك الطبيعية لإضافتها إلى الطلب.
+        <p>سلة مشترياتك فارغة</p>
+        <button type="button" class="btn btn-gold cart-empty-cta" id="cart-browse-btn">
+          تصفح المنتجات
+        </button>
       </div>
     `;
     cartDrawerFooter.hidden = true;
+    const browseBtn = document.getElementById('cart-browse-btn');
+    if (browseBtn) {
+      browseBtn.addEventListener('click', () => {
+        closeCartDrawer();
+        const productsSection = document.getElementById('products');
+        if (productsSection) {
+          productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
     return;
   }
 
   cartDrawerFooter.hidden = false;
   cartItemsContainer.innerHTML = cart
-    .map((item) => {
-      const p = PRODUCTS[item.id];
+    .map((item, idx) => {
+      const product = PRODUCTS_BY_ID[item.id];
+      const variantLine = item.variant
+        ? `<div class="cart-item-sub">الحجم/النوع: ${escapeHtml(item.variant)}</div>`
+        : '';
+      const priceLine =
+        typeof product.priceMad === 'number'
+          ? `<div class="cart-item-sub">${product.priceMad} درهم للوحدة</div>`
+          : `<div class="cart-item-sub">${escapeHtml(product.desc)}</div>`;
+
       return `
-        <div class="cart-item-row" data-cart-id="${p.id}">
-          <img src="${p.image}" alt="${p.name}" class="cart-item-img" referrerpolicy="no-referrer" />
+        <div class="cart-item-row" data-cart-index="${idx}">
+          <img src="${product.image}" alt="${escapeHtml(product.name)}" class="cart-item-img" referrerpolicy="no-referrer" />
           <div class="cart-item-info">
-            <div class="cart-item-name">${p.name}</div>
-            <div class="cart-item-sub">${p.desc}</div>
+            <div class="cart-item-name">${escapeHtml(product.name)}</div>
+            ${variantLine}
+            ${priceLine}
             <div class="cart-item-controls">
-              <button type="button" class="cart-mini-btn" data-cart-inc="${p.id}" aria-label="زيادة كمية ${p.name}">+</button>
+              <button type="button" class="cart-mini-btn" data-cart-inc="${idx}" aria-label="زيادة كمية ${escapeHtml(product.name)}">+</button>
               <span class="cart-item-qty tabular-nums">${item.qty}</span>
-              <button type="button" class="cart-mini-btn" data-cart-dec="${p.id}" aria-label="إنقاص كمية ${p.name}">−</button>
+              <button type="button" class="cart-mini-btn" data-cart-dec="${idx}" aria-label="إنقاص كمية ${escapeHtml(product.name)}">−</button>
             </div>
           </div>
-          <button type="button" class="cart-remove-btn" data-cart-remove="${p.id}" aria-label="حذف ${p.name}">×</button>
+          <button type="button" class="cart-remove-btn" data-cart-remove="${idx}" aria-label="حذف ${escapeHtml(product.name)}">×</button>
         </div>
       `;
     })
@@ -292,6 +1150,7 @@ function openCartDrawer() {
   cartBackdrop.hidden = false;
   cartToggleBtn.setAttribute('aria-expanded', 'true');
   closeMobileMenu();
+  syncBodyScrollLock();
 }
 
 function closeCartDrawer() {
@@ -299,20 +1158,14 @@ function closeCartDrawer() {
   cartDrawer.hidden = true;
   cartBackdrop.hidden = true;
   cartToggleBtn.setAttribute('aria-expanded', 'false');
+  syncBodyScrollLock();
 }
 
-if (cartToggleBtn) {
-  cartToggleBtn.addEventListener('click', openCartDrawer);
-}
-if (cartCloseBtn) {
-  cartCloseBtn.addEventListener('click', closeCartDrawer);
-}
-if (cartBackdrop) {
-  cartBackdrop.addEventListener('click', closeCartDrawer);
-}
-if (openCartFromFormBtn) {
-  openCartFromFormBtn.addEventListener('click', openCartDrawer);
-}
+if (cartToggleBtn) cartToggleBtn.addEventListener('click', openCartDrawer);
+if (mobileBarCartBtn) mobileBarCartBtn.addEventListener('click', openCartDrawer);
+if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartDrawer);
+if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
+if (openCartFromFormBtn) openCartFromFormBtn.addEventListener('click', openCartDrawer);
 
 if (cartItemsContainer) {
   cartItemsContainer.addEventListener('click', (e) => {
@@ -321,11 +1174,11 @@ if (cartItemsContainer) {
     const removeBtn = e.target.closest('[data-cart-remove]');
 
     if (incBtn) {
-      updateCartItemQty(incBtn.getAttribute('data-cart-inc'), 1);
+      updateCartItemQty(Number(incBtn.getAttribute('data-cart-inc')), 1);
     } else if (decBtn) {
-      updateCartItemQty(decBtn.getAttribute('data-cart-dec'), -1);
+      updateCartItemQty(Number(decBtn.getAttribute('data-cart-dec')), -1);
     } else if (removeBtn) {
-      removeCartItem(removeBtn.getAttribute('data-cart-remove'));
+      removeCartItem(Number(removeBtn.getAttribute('data-cart-remove')));
     }
   });
 }
@@ -340,12 +1193,16 @@ if (cartClearBtn) {
 if (cartTransferBtn) {
   cartTransferBtn.addEventListener('click', () => {
     if (cart.length > 0 && orderProductSelect && orderQtyInput) {
-      const firstProduct = PRODUCTS[cart[0].id];
+      const firstItem = cart[0];
+      const firstProduct = PRODUCTS_BY_ID[firstItem.id];
       if (firstProduct) {
         orderProductSelect.value = firstProduct.orderValue || firstProduct.name;
+        syncOrderVariantField(firstProduct, firstItem.variant);
       }
       orderQtyInput.value = String(getTotalCartQty());
     }
+    updateOrderLiveReview();
+    trackEvent('InitiateCheckout', { itemCount: getTotalCartQty() });
     closeCartDrawer();
     const orderSection = document.getElementById('order');
     if (orderSection) {
@@ -355,51 +1212,159 @@ if (cartTransferBtn) {
   });
 }
 
-/* ---------------- Product Modal Logic ---------------- */
+/* ---------------- Upgraded Product Modal & Image Lightbox ---------------- */
 function openProductModal(productId) {
-  const product = PRODUCTS[productId];
+  const product = PRODUCTS_BY_ID[productId];
   if (!product || !productModal) return;
 
   activeModalProductId = productId;
   modalQty = 1;
+  const options = getProductOptionsList(product);
+  selectedModalVariant = options.length > 0 ? options[0] : '';
+
   if (modalImg) {
     modalImg.src = product.image;
-    modalImg.alt = product.name;
+    modalImg.alt = product.alt || product.name;
   }
-  if (modalTitle) modalTitle.textContent = product.name;
-  if (modalDesc) modalDesc.textContent = product.desc;
-  if (modalQtyVal) modalQtyVal.textContent = '1';
-  if (orderProductSelect) {
-    orderProductSelect.value = product.orderValue || product.name;
+  if (modalCategoryKicker) {
+    modalCategoryKicker.textContent = product.categoryLabel;
+  }
+  if (modalTitle) {
+    modalTitle.textContent = product.name;
+  }
+  if (modalDesc) {
+    modalDesc.textContent = product.desc;
+  }
+  if (modalPriceCurrent) {
+    modalPriceCurrent.textContent =
+      typeof product.priceMad === 'number'
+        ? `${product.priceMad} درهم`
+        : 'تواصل معنا لمعرفة الثمن';
+  }
+  if (modalPricePrev) {
+    if (typeof product.previousPriceMad === 'number' && product.previousPriceMad > (product.priceMad || 0)) {
+      modalPricePrev.textContent = `${product.previousPriceMad} درهم`;
+      modalPricePrev.hidden = false;
+    } else {
+      modalPricePrev.hidden = true;
+    }
+  }
+  if (modalAvailability) {
+    if (product.availabilityStatus) {
+      modalAvailability.textContent = product.availabilityStatus;
+      modalAvailability.hidden = false;
+    } else {
+      modalAvailability.hidden = true;
+    }
+  }
+  if (modalIngredientsBlock && modalIngredientsText) {
+    if (product.ingredients) {
+      modalIngredientsText.textContent = product.ingredients;
+      modalIngredientsBlock.hidden = false;
+    } else {
+      modalIngredientsBlock.hidden = true;
+    }
+  }
+  if (modalVariantsChips && modalVariantsNote) {
+    if (options.length > 0) {
+      modalVariantsNote.hidden = true;
+      modalVariantsChips.innerHTML = options
+        .map(
+          (opt, idx) =>
+            `<button type="button" class="variant-chip${idx === 0 ? ' is-selected' : ''}" data-variant-value="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+        )
+        .join('');
+    } else {
+      modalVariantsChips.innerHTML = '';
+      modalVariantsNote.hidden = false;
+    }
+  }
+  if (modalPackagingRef) {
+    if (product.packagingRef && options.length === 0) {
+      modalPackagingRef.textContent = product.packagingRef;
+      modalPackagingRef.hidden = false;
+    } else {
+      modalPackagingRef.textContent = '';
+      modalPackagingRef.hidden = true;
+    }
   }
 
+  if (modalQtyVal) modalQtyVal.textContent = '1';
+
   productModal.hidden = false;
+  syncBodyScrollLock();
+
+  trackEvent('ViewContent', {
+    productId: product.id,
+    productName: product.name,
+    category: product.category,
+  });
 }
 
 function closeProductModal() {
   if (!productModal) return;
   productModal.hidden = true;
   activeModalProductId = null;
+  syncBodyScrollLock();
 }
 
-document.querySelectorAll('.product-card').forEach((card) => {
-  card.addEventListener('click', () => {
-    const id = card.getAttribute('data-product-id');
-    if (id) openProductModal(id);
-  });
-});
-
-document.querySelectorAll('[data-open-product]').forEach((btn) => {
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const id = btn.getAttribute('data-open-product');
-    if (id) openProductModal(id);
-  });
-});
-
-if (modalCloseBtn) {
-  modalCloseBtn.addEventListener('click', closeProductModal);
+function openImageLightbox(src, alt) {
+  if (!imageLightbox || !lightboxImg) return;
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || '';
+  imageLightbox.hidden = false;
+  syncBodyScrollLock();
 }
+
+function closeImageLightbox() {
+  if (!imageLightbox) return;
+  imageLightbox.hidden = true;
+  syncBodyScrollLock();
+}
+
+if (productsGrid) {
+  productsGrid.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-open-product]');
+    if (openBtn) {
+      e.stopPropagation();
+      const id = openBtn.getAttribute('data-open-product');
+      if (id) openProductModal(id);
+      return;
+    }
+    const card = e.target.closest('.product-card');
+    if (card) {
+      const id = card.getAttribute('data-product-id');
+      if (id) openProductModal(id);
+    }
+  });
+}
+
+if (modalVariantsChips) {
+  modalVariantsChips.addEventListener('click', (e) => {
+    const chip = e.target.closest('.variant-chip');
+    if (!chip) return;
+    selectedModalVariant = chip.getAttribute('data-variant-value') || '';
+    modalVariantsChips.querySelectorAll('.variant-chip').forEach((el) => {
+      el.classList.toggle('is-selected', el === chip);
+    });
+  });
+}
+
+if (modalZoomBtn && modalImg) {
+  modalZoomBtn.addEventListener('click', () => {
+    openImageLightbox(modalImg.src, modalImg.alt);
+  });
+}
+if (lightboxCloseBtn) {
+  lightboxCloseBtn.addEventListener('click', closeImageLightbox);
+}
+if (imageLightbox) {
+  imageLightbox.addEventListener('click', (e) => {
+    if (e.target === imageLightbox) closeImageLightbox();
+  });
+}
+
+if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProductModal);
 if (productModal) {
   productModal.addEventListener('click', (e) => {
     if (e.target === productModal) closeProductModal();
@@ -423,7 +1388,7 @@ if (modalQtyMinus) {
 if (modalAddToCartBtn) {
   modalAddToCartBtn.addEventListener('click', () => {
     if (!activeModalProductId) return;
-    addToCart(activeModalProductId, modalQty);
+    addToCart(activeModalProductId, modalQty, selectedModalVariant);
     closeProductModal();
   });
 }
@@ -431,10 +1396,44 @@ if (modalAddToCartBtn) {
 if (modalOrderNowBtn) {
   modalOrderNowBtn.addEventListener('click', () => {
     if (!activeModalProductId) return;
-    const product = PRODUCTS[activeModalProductId];
+    const product = PRODUCTS_BY_ID[activeModalProductId];
+    if (!product) return;
+
+    const lines = [
+      'السلام عليكم المزياني بيو، أريد الاستفسار والطلب بخصوص المنتج التالي:',
+      '',
+      `المنتج: ${product.name}`,
+      selectedModalVariant ? `الحجم أو الوزن: ${selectedModalVariant}` : null,
+      `الكمية المطلوبة: ${modalQty}`,
+      typeof product.priceMad === 'number'
+        ? `الثمن المعروض: ${product.priceMad} درهم للوحدة`
+        : 'يرجى تأكيد التوفر والثمن والتوصيل.',
+      '',
+      'شكراً لكم.',
+    ].filter((line) => line !== null);
+
+    trackEvent('WhatsAppClick', {
+      source: 'product_modal',
+      productId: product.id,
+      productName: product.name,
+      category: product.category,
+    });
+
+    const url = buildWhatsAppUrl(lines);
+    closeProductModal();
+    openExternalLink(url);
+  });
+}
+
+if (modalFillFormBtn) {
+  modalFillFormBtn.addEventListener('click', () => {
+    if (!activeModalProductId) return;
+    const product = PRODUCTS_BY_ID[activeModalProductId];
     if (product && orderProductSelect && orderQtyInput) {
       orderProductSelect.value = product.orderValue || product.name;
+      syncOrderVariantField(product, selectedModalVariant);
       orderQtyInput.value = String(modalQty);
+      updateOrderLiveReview();
     }
     closeProductModal();
     const orderSection = document.getElementById('order');
@@ -444,20 +1443,212 @@ if (modalOrderNowBtn) {
   });
 }
 
-/* ---------------- Escape Key Handler ---------------- */
+/* ---------------- Suggested Packs & Wholesale CTAs ---------------- */
+document.querySelectorAll('.pack-cta-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const packName = btn.getAttribute('data-pack-name') || 'باقة المزياني بيو';
+    const packItems = btn.getAttribute('data-pack-items') || '';
+    const lines = [
+      'السلام عليكم المزياني بيو، أود الاستفسار عن الباقة التالية:',
+      '',
+      `الباقة: ${packName}`,
+      packItems ? `المحتويات المقترحة: ${packItems}` : null,
+      'المرجو إخباري بالثمن والتفاصيل المتوفرة.',
+      '',
+      'شكراً لكم.',
+    ].filter((line) => line !== null);
+
+    trackEvent('WhatsAppClick', { source: 'pack_card', packName });
+    openExternalLink(buildWhatsAppUrl(lines));
+  });
+});
+
+if (wholesaleInquiryBtn) {
+  wholesaleInquiryBtn.addEventListener('click', () => {
+    const lines = [
+      'السلام عليكم المزياني بيو، أنا تاجر/صاحب محل وأرغب في الاستفسار عن أثمنة البيع بالجملة والكميات المتوفرة.',
+    ];
+    trackEvent('WholesaleInquiry', { source: 'wholesale_section' });
+    trackEvent('WhatsAppClick', { source: 'wholesale_section' });
+    openExternalLink(buildWhatsAppUrl(lines));
+  });
+}
+
+/* ---------------- Verified Reviews Renderer (Hidden Unless Non-Empty) ---------------- */
+function renderVerifiedReviews() {
+  if (!reviewsSection || !reviewsCarousel) return;
+  if (!Array.isArray(VERIFIED_REVIEWS) || VERIFIED_REVIEWS.length === 0) {
+    reviewsSection.hidden = true;
+    return;
+  }
+
+  reviewsCarousel.innerHTML = VERIFIED_REVIEWS.map(
+    (review) => `
+      <article class="review-card">
+        <p class="review-quote">${escapeHtml(review.text)}</p>
+        <div class="review-author">${escapeHtml(review.author)}</div>
+      </article>
+    `
+  ).join('');
+  reviewsSection.hidden = false;
+}
+
+/* ---------------- FAQ Accordion ---------------- */
+if (faqAccordion) {
+  faqAccordion.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.faq-trigger');
+    if (!trigger) return;
+
+    const item = trigger.closest('.faq-item');
+    const panelId = trigger.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!item || !panel) return;
+
+    const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+    trigger.setAttribute('aria-expanded', String(!isOpen));
+    item.classList.toggle('is-open', !isOpen);
+    panel.hidden = isOpen;
+  });
+}
+
+/* ---------------- Privacy Modal & Analytics Consent ---------------- */
+function openPrivacyModal() {
+  if (!privacyModal) return;
+  if (consentAnalyticsToggle) {
+    consentAnalyticsToggle.checked = hasUserConsent();
+  }
+  privacyModal.hidden = false;
+  syncBodyScrollLock();
+}
+
+function closePrivacyModal() {
+  if (!privacyModal) return;
+  privacyModal.hidden = true;
+  syncBodyScrollLock();
+}
+
+if (openPrivacyBtn) openPrivacyBtn.addEventListener('click', openPrivacyModal);
+if (privacyCloseBtn) privacyCloseBtn.addEventListener('click', closePrivacyModal);
+if (privacyModal) {
+  privacyModal.addEventListener('click', (e) => {
+    if (e.target === privacyModal) closePrivacyModal();
+  });
+}
+if (consentAnalyticsToggle) {
+  consentAnalyticsToggle.addEventListener('change', () => {
+    setUserConsent(consentAnalyticsToggle.checked);
+    showToast(
+      consentAnalyticsToggle.checked
+        ? 'تم حفظ تفضيلك بخصوص التحليلات الاختيارية'
+        : 'تم تعطيل التحليلات الاختيارية'
+    );
+  });
+}
+
+/* ---------------- Global Escape Key Handler ---------------- */
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (imageLightbox && !imageLightbox.hidden) {
+      closeImageLightbox();
+      return;
+    }
+    if (privacyModal && !privacyModal.hidden) {
+      closePrivacyModal();
+      return;
+    }
     closeProductModal();
     closeCartDrawer();
     closeMobileMenu();
   }
 });
 
-/* ---------------- Order Form Quantity & City ---------------- */
+/* ---------------- Order Form Variant, Quantity, City & Live Review ---------------- */
+function findProductByOrderValue(val) {
+  return CATALOG_PRODUCTS.find((p) => (p.orderValue || p.name) === val || p.name === val) || null;
+}
+
+function syncOrderVariantField(product, preferredVariant = '') {
+  if (!orderVariantWrap || !orderVariantSelect) return;
+  const options = getProductOptionsList(product);
+  if (!product || options.length === 0) {
+    orderVariantWrap.hidden = true;
+    orderVariantSelect.innerHTML = '<option value="">حسب التوفر (يؤكد عبر واتساب)</option>';
+    orderVariantSelect.value = '';
+    return;
+  }
+
+  orderVariantSelect.innerHTML = [
+    '<option value="">حسب التوفر (يؤكد عبر واتساب)</option>',
+    ...options.map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`),
+  ].join('');
+  orderVariantWrap.hidden = false;
+  orderVariantSelect.value = preferredVariant && options.includes(preferredVariant) ? preferredVariant : '';
+}
+
+function updateOrderLiveReview() {
+  if (!orderLiveReview || !orderLiveReviewBody) return;
+  const selectedProductVal = orderProductSelect ? orderProductSelect.value.trim() : '';
+  const selectedVariantVal =
+    orderVariantWrap && !orderVariantWrap.hidden && orderVariantSelect
+      ? orderVariantSelect.value.trim()
+      : '';
+  const qty = orderQtyInput ? Math.max(1, parseInt(orderQtyInput.value, 10) || 1) : 1;
+  const selectedCity = customerCitySelect ? customerCitySelect.value.trim() : '';
+  const customCity = customCityInput ? customCityInput.value.trim() : '';
+  const finalCity = selectedCity === 'مدينة أخرى' ? customCity : selectedCity;
+
+  const lines = [];
+  if (cart.length > 0) {
+    const cartSummary = cart
+      .map((item) => {
+        const p = PRODUCTS_BY_ID[item.id];
+        return `${p.name}${item.variant ? ` (${item.variant})` : ''} × ${item.qty}`;
+      })
+      .join('، ');
+    lines.push(`<strong>منتجات السلة:</strong> ${escapeHtml(cartSummary)}`);
+  }
+
+  if (selectedProductVal) {
+    const variantSuffix = selectedVariantVal ? ` — ${escapeHtml(selectedVariantVal)}` : '';
+    lines.push(`<strong>الاختيار الحالي:</strong> ${escapeHtml(selectedProductVal)}${variantSuffix} (الكمية: ${qty})`);
+  }
+
+  if (finalCity) {
+    lines.push(`<strong>المدينة:</strong> ${escapeHtml(finalCity)}`);
+  }
+
+  const totalConfirmed = getCartConfirmedTotalMad();
+  if (cart.length > 0 && totalConfirmed !== null) {
+    lines.push(`<strong>المجموع المؤكد:</strong> ${totalConfirmed} درهم`);
+  }
+
+  if (lines.length === 0) {
+    orderLiveReview.hidden = true;
+    orderLiveReviewBody.innerHTML = '';
+    return;
+  }
+
+  orderLiveReviewBody.innerHTML = lines.join('<br />');
+  orderLiveReview.hidden = false;
+}
+
+if (orderProductSelect) {
+  orderProductSelect.addEventListener('change', () => {
+    const product = findProductByOrderValue(orderProductSelect.value);
+    syncOrderVariantField(product);
+    updateOrderLiveReview();
+  });
+}
+
+if (orderVariantSelect) {
+  orderVariantSelect.addEventListener('change', updateOrderLiveReview);
+}
+
 if (qtyPlusBtn && orderQtyInput) {
   qtyPlusBtn.addEventListener('click', () => {
     const current = Math.max(1, parseInt(orderQtyInput.value, 10) || 1);
     orderQtyInput.value = String(Math.min(999, current + 1));
+    updateOrderLiveReview();
   });
 }
 
@@ -465,6 +1656,7 @@ if (qtyMinusBtn && orderQtyInput) {
   qtyMinusBtn.addEventListener('click', () => {
     const current = Math.max(1, parseInt(orderQtyInput.value, 10) || 1);
     orderQtyInput.value = String(Math.max(1, current - 1));
+    updateOrderLiveReview();
   });
 }
 
@@ -477,17 +1669,19 @@ if (customerCitySelect && customCityWrap && customCityInput) {
       customCityWrap.hidden = true;
       customCityInput.value = '';
     }
+    updateOrderLiveReview();
   });
+  customCityInput.addEventListener('input', updateOrderLiveReview);
 }
 
-/* ---------------- Order Validation & WhatsApp Redirect ---------------- */
+/* ---------------- Order Validation & Structured WhatsApp Message ---------------- */
 function normalizeMoroccanPhone(raw) {
   return raw.replace(/[\s\-().]/g, '');
 }
 
 function isValidMoroccanMobile(phone) {
   const clean = normalizeMoroccanPhone(phone);
-  return /^(?:0|\+?212)[5-7]\d{8}$/.test(clean);
+  return /^(?:0|\+?212|00212)[5-7]\d{8}$/.test(clean);
 }
 
 function showFormError(message) {
@@ -514,7 +1708,12 @@ if (orderForm) {
     const customCity = customCityInput ? customCityInput.value.trim() : '';
     const finalCity = selectedCity === 'مدينة أخرى' ? customCity : selectedCity;
     const selectedProduct = orderProductSelect ? orderProductSelect.value.trim() : '';
+    const selectedVariant =
+      orderVariantWrap && !orderVariantWrap.hidden && orderVariantSelect
+        ? orderVariantSelect.value.trim()
+        : '';
     const qty = orderQtyInput ? Math.max(1, parseInt(orderQtyInput.value, 10) || 1) : 1;
+    const address = customerAddressInput ? customerAddressInput.value.trim() : '';
     const notes = orderNotesInput ? orderNotesInput.value.trim() : '';
 
     if (!fullName || fullName.length < 2) {
@@ -524,13 +1723,13 @@ if (orderForm) {
     }
 
     if (!rawPhone || !isValidMoroccanMobile(rawPhone)) {
-      showFormError('المرجو إدخال رقم هاتف مغربي صحيح (مثال: 0666634676).');
+      showFormError('المرجو إدخال رقم هاتف مغربي صحيح (مثال: 0666634676 أو +212666634676).');
       if (customerPhoneInput) customerPhoneInput.focus();
       return;
     }
 
     if (!selectedProduct && cart.length === 0) {
-      showFormError('المرجو اختيار المنتج المطلوب.');
+      showFormError('المرجو اختيار المنتج المطلوب أو إضافة منتجات إلى السلة.');
       if (orderProductSelect) orderProductSelect.focus();
       return;
     }
@@ -547,50 +1746,77 @@ if (orderForm) {
 
     let productSummary = selectedProduct;
     if (cart.length > 0) {
-      const cartText = cart.map((item) => `${PRODUCTS[item.id].name} (${item.qty})`).join('، ');
-      if (
+      const cartText = cart
+        .map((item) => {
+          const p = PRODUCTS_BY_ID[item.id];
+          const v = item.variant ? ` - ${item.variant}` : '';
+          return `${p.name}${v} (الكمية: ${item.qty})`;
+        })
+        .join(' | ');
+
+      const formProductAlreadyInCart =
         selectedProduct &&
-        !cart.some((item) => (PRODUCTS[item.id].orderValue || PRODUCTS[item.id].name) === selectedProduct)
-      ) {
-        productSummary = `${selectedProduct} + السلة: ${cartText}`;
+        cart.some((item) => {
+          const p = PRODUCTS_BY_ID[item.id];
+          return (p.orderValue || p.name) === selectedProduct || p.name === selectedProduct;
+        });
+
+      if (selectedProduct && !formProductAlreadyInCart) {
+        const extraVariant = selectedVariant ? ` - ${selectedVariant}` : '';
+        productSummary = `${cartText} + ${selectedProduct}${extraVariant} (الكمية: ${qty})`;
       } else {
         productSummary = cartText;
       }
     }
 
-    const displayNotes = notes || 'لا توجد ملاحظات إضافية';
-
+    const totalConfirmedMad = getCartConfirmedTotalMad();
     const messageLines = [
-      'السلام عليكم المزياني بيو، أريد تقديم طلب جديد.',
+      'السلام عليكم المزياني بيو، أود طلب المنتجات التالية لتأكيد التوفر والثمن:',
       '',
+      `المنتج: ${productSummary}`,
+      selectedVariant && cart.length === 0 ? `الحجم / الوزن: ${selectedVariant}` : null,
+      cart.length === 0 ? `الكمية: ${qty}` : null,
+      totalConfirmedMad !== null ? `المجموع المؤكد: ${totalConfirmedMad} درهم` : null,
       `الاسم الكامل: ${fullName}`,
       `رقم الهاتف: ${normalizeMoroccanPhone(rawPhone)}`,
       `المدينة: ${finalCity}`,
-      `المنتج: ${productSummary}`,
-      `الكمية: ${qty}`,
-      `العنوان والملاحظات: ${displayNotes}`,
+      address ? `العنوان: ${address}` : null,
+      notes ? `ملاحظات إضافية: ${notes}` : null,
       '',
-      'شكراً لكم.',
-    ];
+      'في انتظار تأكيدكم، شكراً لكم.',
+    ].filter((line) => line !== null);
 
-    const encodedMessage = encodeURIComponent(messageLines.join('\n'));
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    const whatsappUrl = buildWhatsAppUrl(messageLines);
 
     if (whatsappDirectLink && whatsappReadyBox) {
       whatsappDirectLink.href = whatsappUrl;
       whatsappReadyBox.hidden = false;
     }
 
-    // Trigger anchor click (safer than window.open in embedded contexts)
-    const tempLink = document.createElement('a');
-    tempLink.href = whatsappUrl;
-    tempLink.target = '_blank';
-    tempLink.rel = 'noopener noreferrer';
-    document.body.appendChild(tempLink);
-    tempLink.click();
-    tempLink.remove();
+    const selectedObj = findProductByOrderValue(selectedProduct);
+    trackEvent('WhatsAppClick', {
+      source: 'order_form',
+      productId: selectedObj ? selectedObj.id : undefined,
+      productName: selectedObj ? selectedObj.name : undefined,
+      category: selectedObj ? selectedObj.category : undefined,
+    });
+
+    openExternalLink(whatsappUrl);
   });
 }
+
+/* ---------------- Track Direct WhatsApp & Phone Clicks ---------------- */
+document.querySelectorAll('[data-track-wa]').forEach((el) => {
+  el.addEventListener('click', () => {
+    trackEvent('WhatsAppClick', { source: el.getAttribute('data-track-wa') || 'link' });
+  });
+});
+
+document.querySelectorAll('[data-track-phone]').forEach((el) => {
+  el.addEventListener('click', () => {
+    trackEvent('PhoneClick', { source: el.getAttribute('data-track-phone') || 'link' });
+  });
+});
 
 /* ---------------- Scroll Reveal Animations ---------------- */
 function initRevealAnimations() {
@@ -616,5 +1842,10 @@ function initRevealAnimations() {
 }
 
 /* ---------------- Initialize ---------------- */
+syncCatalogAndDropdownFromCentralData();
+applyCatalogFilters();
+renderVerifiedReviews();
 renderCart();
+updateOrderLiveReview();
 initRevealAnimations();
+initTrackingIfAllowed();
