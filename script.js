@@ -5,6 +5,7 @@
    FAQ, Order Form Review, Privacy Consent & Optional Analytics
    ========================================================= */
 
+import { createIcons, ShieldUser } from 'lucide';
 import {
   DEFAULT_STORE_SETTINGS,
   FALLBACK_PRODUCT_IMAGE,
@@ -1915,6 +1916,7 @@ if (packsRetryBtn) {
 }
 
 /* ---------------- Initialize ---------------- */
+createIcons({ icons: { ShieldUser } });
 renderVerifiedReviews();
 initRevealAnimations();
 initTrackingIfAllowed();
