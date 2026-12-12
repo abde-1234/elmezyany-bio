@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>لوحة التحكم | ELMEZYANY BIO — المزياني بيو</title>
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+
+    <!-- Arabic Typography: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <!-- ================= ADMIN SHELL (Hidden until Supabase admin verified) ================= -->
+    <div class="admin-shell" id="admin-shell" hidden>
+      <!-- Desktop / Slide-over RTL Sidebar -->
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="القائمة الرئيسية للوحة التحكم">
+        <div class="sidebar-header">
+          <a href="#dashboard" class="sidebar-brand" data-nav-link="dashboard" aria-label="ELMEZYANY BIO - الرئيسية">
+            <div class="brand-mark-wrap" aria-hidden="true">
+              <svg class="brand-leaf-emblem" viewBox="0 0 64 42" fill="none">
+                <path d="M32 39C31 24 22 12 8 6C15 19 20 30 32 39Z" fill="url(#sbLeafL)" />
+                <path d="M32 39C33 24 42 12 56 6C49 19 44 30 32 39Z" fill="url(#sbLeafR)" />
+                <path d="M32 38C32 27 32 16 32 5C37 15 38 26 32 38Z" fill="#FFF8E7" opacity="0.92" />
+                <defs>
+                  <linearGradient id="sbLeafL" x1="8" y1="6" x2="32" y2="39" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A3EC7B" />
+                    <stop offset="1" stop-color="#388E3C" />
+                  </linearGradient>
+                  <linearGradient id="sbLeafR" x1="56" y1="6" x2="32" y2="39" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFE08C" />
+                    <stop offset="1" stop-color="#C69232" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="brand-wordmark">
+              <span class="brand-en" dir="ltr">ELMEZYANY BIO</span>
+              <span class="brand-ar">لوحة إدارة المزياني بيو</span>
+            </div>
+          </a>
+          <button
+            type="button"
+            class="sidebar-close-btn"
+            id="sidebar-close-btn"
+            aria-label="إغلاق القائمة"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="أقسام الإدارة">
+          <button type="button" class="nav-item is-active" data-nav="dashboard" aria-current="page">
+            <i data-lucide="home"></i>
+            <span>الرئيسية</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="products">
+            <i data-lucide="package"></i>
+            <span>المنتجات</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="categories">
+            <i data-lucide="layers"></i>
+            <span>التصنيفات</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="packs">
+            <i data-lucide="gift"></i>
+            <span>الباقات</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="settings">
+            <i data-lucide="settings"></i>
+            <span>الإعدادات</span>
+          </button>
+
+          <div class="sidebar-divider" role="separator"></div>
+
+          <a href="/" target="_blank" rel="noopener noreferrer" class="nav-item nav-item-external">
+            <i data-lucide="external-link"></i>
+            <span>معاينة الموقع</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="demo-mode-note">
+            <i data-lucide="database"></i>
+            <span>متصل بـ Supabase · محمي بـ RLS</span>
+          </div>
+          <button type="button" class="logout-btn" id="logout-btn">
+            <i data-lucide="log-out"></i>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <!-- Main Workspace -->
+      <div class="admin-workspace">
+        <!-- Mobile Top Bar (< 1024px) -->
+        <header class="mobile-topbar">
+          <button
+            type="button"
+            class="topbar-icon-btn"
+            id="mobile-menu-open-btn"
+            aria-label="فتح القائمة الجانبية"
+            aria-controls="admin-sidebar"
+            aria-expanded="false"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+
+          <a href="#dashboard" class="mobile-brand" data-nav-link="dashboard">
+            <svg class="mobile-brand-leaf" viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <path d="M20 24C19 14 13 7 4 3C9 12 12 18 20 24Z" fill="#2E7D32" />
+              <path d="M20 24C21 14 27 7 36 3C31 12 28 18 20 24Z" fill="#C69232" />
+            </svg>
+            <span dir="ltr">ELMEZYANY BIO</span>
+          </a>
+
+          <button
+            type="button"
+            class="topbar-icon-btn activity-trigger-btn"
+            id="mobile-activity-btn"
+            aria-label="سجل التغييرات المحلية"
+            aria-expanded="false"
+          >
+            <i data-lucide="bell"></i>
+            <span class="activity-count tabular-nums" id="mobile-activity-count">1</span>
+          </button>
+        </header>
+
+        <!-- Desktop Top Bar (>= 1024px) -->
+        <header class="desktop-topbar">
+          <div class="topbar-title-group">
+            <h1 class="topbar-title" id="topbar-title">مرحباً بك في لوحة التحكم</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">إدارة منتجات ومتجر ELMEZYANY BIO · متصل بقاعدة البيانات السحابية</p>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="activity-menu-wrap">
+              <button
+                type="button"
+                class="topbar-icon-btn activity-trigger-btn"
+                id="desktop-activity-btn"
+                aria-label="سجل نشاط الجلسة"
+                aria-expanded="false"
+              >
+                <i data-lucide="bell"></i>
+                <span class="activity-count tabular-nums" id="desktop-activity-count">1</span>
+              </button>
+
+              <!-- Activity Popover -->
+              <div class="activity-popover" id="activity-popover" hidden role="region" aria-label="آخر التعديلات في الجلسة">
+                <div class="activity-popover-head">
+                  <strong>سجل نشاط الجلسة</strong>
+                  <button type="button" class="icon-mini-close" id="activity-close-btn" aria-label="إغلاق">
+                    <i data-lucide="x"></i>
+                  </button>
+                </div>
+                <ul class="activity-list" id="activity-list"></ul>
+              </div>
+            </div>
+
+            <div class="admin-profile-summary">
+              <span class="admin-avatar" aria-hidden="true">
+                <i data-lucide="user"></i>
+              </span>
+              <span class="admin-profile-text">
+                <strong id="admin-profile-role">مدير المتجر</strong>
+                <span id="admin-profile-email" dir="ltr">admin</span>
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main View Container -->
+        <main class="admin-main" id="admin-main">
+          <!-- ================= VIEW 01: DASHBOARD (الرئيسية) ================= -->
+          <section class="admin-view" id="view-dashboard" data-view="dashboard">
+            <div class="mobile-welcome-row">
+              <h2 class="mobile-greeting">مرحباً بك</h2>
+              <p class="mobile-greeting-sub">لوحة إدارة متجر ELMEZYANY BIO</p>
+            </div>
+
+            <!-- 3 KPI Cards -->
+            <div class="kpi-grid" aria-label="ملخص المتجر">
+              <button type="button" class="kpi-card" data-nav="products">
+                <div class="kpi-info">
+                  <span class="kpi-icon-line">
+                    <i data-lucide="package"></i>
+                    <span class="kpi-label">المنتجات</span>
+                  </span>
+                  <strong class="kpi-value tabular-nums" id="kpi-products-count">23</strong>
+                  <span class="kpi-meta tabular-nums" id="kpi-products-visible">23 ظاهر بالموقع</span>
+                </div>
+                <div class="kpi-media">
+                  <img src="/assets/images/product-honey.webp" alt="منتجات العسل الطبيعي" referrerpolicy="no-referrer" />
+                </div>
+              </button>
+
+              <button type="button" class="kpi-card kpi-card-sage" data-nav="categories">
+                <div class="kpi-info">
+                  <span class="kpi-icon-line">
+                    <i data-lucide="layers"></i>
+                    <span class="kpi-label">التصنيفات</span>
+                  </span>
+                  <strong class="kpi-value tabular-nums" id="kpi-categories-count">8</strong>
+                  <span class="kpi-meta tabular-nums" id="kpi-categories-visible">8 مفعلة</span>
+                </div>
+                <div class="kpi-media">
+                  <img src="/assets/images/bee-pollen.webp" alt="تصنيفات المنتجات المغربية" referrerpolicy="no-referrer" />
+                </div>
+              </button>
+
+              <button type="button" class="kpi-card kpi-card-sand" data-nav="packs">
+                <div class="kpi-info">
+                  <span class="kpi-icon-line">
+                    <i data-lucide="gift"></i>
+                    <span class="kpi-label">الباقات</span>
+                  </span>
+                  <strong class="kpi-value tabular-nums" id="kpi-packs-count">3</strong>
+                  <span class="kpi-meta tabular-nums" id="kpi-packs-visible">3 متوفرة</span>
+                </div>
+                <div class="kpi-media">
+                  <img src="/assets/images/store-honey-shelves.webp" alt="باقات وعروض المزياني بيو" referrerpolicy="no-referrer" />
+                </div>
+              </button>
+            </div>
+
+            <!-- Mobile Primary Action CTA -->
+            <div class="mobile-primary-cta-wrap">
+              <button type="button" class="btn btn-primary btn-full" id="mobile-add-product-btn">
+                <i data-lucide="plus"></i>
+                <span>إضافة منتج جديد</span>
+              </button>
+            </div>
+
+            <!-- Products Management Panel inside Dashboard -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div class="panel-heading-wrap">
+                  <i data-lucide="package"></i>
+                  <h2 class="panel-title">إدارة المنتجات</h2>
+                  <span class="panel-count tabular-nums" id="dashboard-products-badge">23</span>
+                </div>
+
+                <div class="panel-header-actions">
+                  <button type="button" class="btn btn-primary desktop-only-btn" id="dashboard-add-product-btn">
+                    <i data-lucide="plus"></i>
+                    <span>إضافة منتج جديد</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Search & Filters Toolbar -->
+              <div class="toolbar-row">
+                <div class="search-field">
+                  <i data-lucide="search" class="field-leading-icon"></i>
+                  <input
+                    type="search"
+                    id="dashboard-search-input"
+                    class="control-input"
+                    placeholder="ابحث عن منتج..."
+                    aria-label="ابحث عن منتج"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="filter-selects">
+                  <div class="select-field">
+                    <select id="dashboard-category-filter" class="control-select" aria-label="تصفية حسب التصنيف">
+                      <option value="all">كل التصنيفات</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+
+                  <div class="select-field">
+                    <select id="dashboard-status-filter" class="control-select" aria-label="تصفية حسب الحالة">
+                      <option value="all">كل الحالات</option>
+                      <option value="available">متوفر</option>
+                      <option value="unavailable">غير متوفر</option>
+                      <option value="visible">ظاهر في الموقع</option>
+                      <option value="hidden">مخفي</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Desktop Table + Mobile List Container -->
+              <div id="dashboard-products-container"></div>
+            </div>
+          </section>
+
+          <!-- ================= VIEW 02: PRODUCTS (المنتجات) ================= -->
+          <section class="admin-view" id="view-products" data-view="products" hidden>
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div class="panel-heading-wrap">
+                  <i data-lucide="package"></i>
+                  <div>
+                    <h2 class="panel-title">المنتجات</h2>
+                    <p class="panel-subtitle tabular-nums" id="products-summary-line">عرض جميع منتجات المتجر</p>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="products-add-btn">
+                  <i data-lucide="plus"></i>
+                  <span>إضافة منتج جديد</span>
+                </button>
+              </div>
+
+              <div class="toolbar-row">
+                <div class="search-field">
+                  <i data-lucide="search" class="field-leading-icon"></i>
+                  <input
+                    type="search"
+                    id="products-search-input"
+                    class="control-input"
+                    placeholder="ابحث بالاسم أو الوصف..."
+                    aria-label="ابحث في المنتجات"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="filter-selects">
+                  <div class="select-field">
+                    <select id="products-category-filter" class="control-select" aria-label="تصنيف المنتجات">
+                      <option value="all">كل التصنيفات</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+
+                  <div class="select-field">
+                    <select id="products-status-filter" class="control-select" aria-label="حالة التوفر والظهور">
+                      <option value="all">كل الحالات</option>
+                      <option value="available">متوفر</option>
+                      <option value="unavailable">غير متوفر</option>
+                      <option value="visible">ظاهر في الموقع</option>
+                      <option value="hidden">مخفي</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div id="products-full-container"></div>
+            </div>
+          </section>
+
+          <!-- ================= VIEW 03: CATEGORIES (التصنيفات) ================= -->
+          <section class="admin-view" id="view-categories" data-view="categories" hidden>
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div class="panel-heading-wrap">
+                  <i data-lucide="layers"></i>
+                  <div>
+                    <h2 class="panel-title">التصنيفات</h2>
+                    <p class="panel-subtitle">إدارة تصنيفات الكتالوج وإظهارها أو إخفاؤها</p>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="add-category-btn">
+                  <i data-lucide="plus"></i>
+                  <span>إضافة تصنيف</span>
+                </button>
+              </div>
+
+              <div class="categories-grid" id="categories-grid"></div>
+            </div>
+          </section>
+
+          <!-- ================= VIEW 04: PACKS (الباقات) ================= -->
+          <section class="admin-view" id="view-packs" data-view="packs" hidden>
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div class="panel-heading-wrap">
+                  <i data-lucide="gift"></i>
+                  <div>
+                    <h2 class="panel-title">الباقات</h2>
+                    <p class="panel-subtitle">إنشاء وتعديل باقات العروض وحالتها في المتجر</p>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="add-pack-btn">
+                  <i data-lucide="plus"></i>
+                  <span>إضافة باقة</span>
+                </button>
+              </div>
+
+              <div class="packs-admin-grid" id="packs-admin-grid"></div>
+            </div>
+          </section>
+
+          <!-- ================= VIEW 05: SETTINGS & SUPABASE ARCHITECTURE (الإعدادات) ================= -->
+          <section class="admin-view" id="view-settings" data-view="settings" hidden>
+            <div class="settings-layout">
+              <div class="surface-panel">
+                <div class="panel-header">
+                  <div class="panel-heading-wrap">
+                    <i data-lucide="settings"></i>
+                    <div>
+                      <h2 class="panel-title">إعدادات المتجر والواتساب</h2>
+                      <p class="panel-subtitle">بيانات العرض والتواصل المحفوظة في قاعدة بيانات Supabase</p>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="settings-form" class="settings-form" novalidate>
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="set-store-ar" class="field-label">اسم المتجر بالعربية *</label>
+                      <input type="text" id="set-store-ar" class="control-input" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-store-en" class="field-label">اسم العلامة التجارية *</label>
+                      <input type="text" id="set-store-en" class="control-input control-ltr" dir="ltr" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-whatsapp" class="field-label">رقم الواتساب (دولي بدون +) *</label>
+                      <input type="tel" id="set-whatsapp" class="control-input control-ltr tabular-nums" dir="ltr" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-phone" class="field-label">رقم الهاتف الظاهر *</label>
+                      <input type="tel" id="set-phone" class="control-input control-ltr tabular-nums" dir="ltr" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-hours" class="field-label">أوقات العمل</label>
+                      <input type="text" id="set-hours" class="control-input" />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-city" class="field-label">الموقع / المدن</label>
+                      <input type="text" id="set-city" class="control-input" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-3">
+                    <div class="form-field">
+                      <label for="set-ig" class="field-label">رابط إنستغرام</label>
+                      <input type="url" id="set-ig" class="control-input control-ltr" dir="ltr" />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-fb" class="field-label">رابط فيسبوك</label>
+                      <input type="url" id="set-fb" class="control-input control-ltr" dir="ltr" />
+                    </div>
+                    <div class="form-field">
+                      <label for="set-tt" class="field-label">رابط تيك توك</label>
+                      <input type="url" id="set-tt" class="control-input control-ltr" dir="ltr" />
+                    </div>
+                  </div>
+
+                  <div class="settings-form-actions">
+                    <button type="submit" class="btn btn-primary" id="settings-save-btn">
+                      <i data-lucide="check"></i>
+                      <span>حفظ الإعدادات في Supabase</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="refresh-cloud-data-btn">
+                      <i data-lucide="rotate-ccw"></i>
+                      <span>تحديث البيانات من السحابة</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Supabase Database, Auth & Storage Status Panel -->
+              <div class="surface-panel">
+                <div class="panel-header">
+                  <div class="panel-heading-wrap">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                      <h2 class="panel-title">حالة الاتصال والأمان (Supabase Live)</h2>
+                      <p class="panel-subtitle">الربط الفعلي مع Database وAuth وStorage وسياسات RLS</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-notes-list">
+                  <div class="arch-note-item">
+                    <i data-lucide="lock"></i>
+                    <div>
+                      <strong>الحماية وصلاحيات المدير</strong>
+                      <p>جميع التعديلات محمية بمصادقة Supabase Auth والتحقق الفعلي من الحساب داخل جدول <span class="mono-inline" dir="ltr">admin_users</span> عبر <span class="mono-inline" dir="ltr">RLS</span>. لا توجد أي مفاتيح سرية في المتصفح.</p>
+                    </div>
+                  </div>
+                  <div class="arch-note-item">
+                    <i data-lucide="database"></i>
+                    <div>
+                      <strong>جداول قاعدة البيانات المتصلة</strong>
+                      <p class="mono-inline" dir="ltr">categories · products · packs · pack_items · store_settings · admin_users</p>
+                    </div>
+                  </div>
+                  <div class="arch-note-item">
+                    <i data-lucide="image-plus"></i>
+                    <div>
+                      <strong>تخزين الصور السحابي (Storage)</strong>
+                      <p>يتم رفع صور المنتجات مباشرة إلى مخزن <span class="mono-inline" dir="ltr">product-images</span> (JPG / PNG / WEBP بحد أقصى 5MB) بصلاحيات المدير فقط.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Fixed Mobile Bottom Navigation Bar (< 1024px) -->
+      <nav class="mobile-bottom-nav" aria-label="التنقل السريع على الهاتف">
+        <button type="button" class="bottom-nav-btn is-active" data-nav="dashboard" aria-current="page">
+          <i data-lucide="home"></i>
+          <span>الرئيسية</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="products">
+          <i data-lucide="package"></i>
+          <span>المنتجات</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="categories">
+          <i data-lucide="layers"></i>
+          <span>التصنيفات</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-nav="packs">
+          <i data-lucide="gift"></i>
+          <span>الباقات</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================= PRODUCT MODAL (إضافة / تعديل منتج) ================= -->
+    <div class="modal-backdrop" id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div class="modal-dialog modal-dialog-wide">
+        <div class="modal-head">
+          <div class="modal-title-row">
+            <i data-lucide="plus-circle"></i>
+            <h2 id="product-modal-title">إضافة منتج جديد</h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="product-modal-close" aria-label="إغلاق النافذة">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="product-form" class="modal-body" novalidate>
+          <input type="hidden" id="prod-id" />
+
+          <div class="product-form-grid">
+            <!-- Form Inputs Column -->
+            <div class="product-form-fields">
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="prod-name" class="field-label">اسم المنتج <span class="req">*</span></label>
+                  <input type="text" id="prod-name" class="control-input" placeholder="مثال: العسل الحر" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="prod-category" class="field-label">التصنيف <span class="req">*</span></label>
+                  <div class="select-field">
+                    <select id="prod-category" class="control-select" required></select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="prod-price" class="field-label">السعر (MAD)</label>
+                  <input
+                    type="number"
+                    id="prod-price"
+                    class="control-input control-ltr tabular-nums"
+                    dir="ltr"
+                    min="0"
+                    step="1"
+                    placeholder="120"
+                  />
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="prod-price-on-request" />
+                    <span>السعر عند الطلب (حسب الطلب)</span>
+                  </label>
+                </div>
+
+                <div class="form-field">
+                  <label for="prod-weight" class="field-label">الوزن / الكمية</label>
+                  <input type="text" id="prod-weight" class="control-input" placeholder="مثال: 500 غ أو 1 كلغ" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="prod-desc" class="field-label">الوصف <span class="req">*</span></label>
+                <textarea id="prod-desc" rows="3" class="control-textarea" placeholder="أدخل وصفاً واضحاً للمنتج..." required></textarea>
+              </div>
+
+              <div class="toggle-row">
+                <label class="switch-label" for="prod-available">
+                  <input type="checkbox" id="prod-available" class="switch-input" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>متوفر حالياً</span>
+                </label>
+
+                <label class="switch-label" for="prod-visible">
+                  <input type="checkbox" id="prod-visible" class="switch-input" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>إظهار في الموقع</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Image Picker & Live Preview Column -->
+            <div class="product-form-media">
+              <span class="field-label">صورة المنتج</span>
+              <div class="upload-box" id="prod-upload-box">
+                <div class="upload-preview-frame" id="prod-preview-frame">
+                  <img
+                    id="prod-image-preview"
+                    src="/assets/images/product-honey.webp"
+                    alt="معاينة صورة المنتج"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div class="upload-preview-fallback" id="prod-preview-fallback" hidden>
+                    <i data-lucide="image-off"></i>
+                    <span>تعذر عرض الصورة</span>
+                  </div>
+                </div>
+
+                <label for="prod-image-file" class="btn btn-outline upload-trigger-btn" id="prod-upload-label">
+                  <i data-lucide="upload"></i>
+                  <span id="prod-upload-btn-text">رفع صورة إلى Supabase</span>
+                </label>
+                <input
+                  type="file"
+                  id="prod-image-file"
+                  accept="image/jpeg,image/jpg,image/png,image/webp"
+                  hidden
+                />
+                <span class="upload-hint" id="prod-upload-hint">WEBP أو JPG أو PNG بحد أقصى 5MB</span>
+              </div>
+
+              <div class="form-field">
+                <label for="prod-library-select" class="field-label">أو اختر من صور المتجر</label>
+                <div class="select-field">
+                  <select id="prod-library-select" class="control-select"></select>
+                  <i data-lucide="chevron-down" class="select-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-feedback-error" id="product-form-error" role="alert" hidden></div>
+
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-primary" id="product-form-submit">
+              <i data-lucide="check"></i>
+              <span>حفظ المنتج</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="product-form-cancel">
+              <i data-lucide="x"></i>
+              <span>إلغاء</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= CATEGORY MODAL ================= -->
+    <div class="modal-backdrop" id="category-modal" hidden role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+      <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-head">
+          <div class="modal-title-row">
+            <i data-lucide="layers"></i>
+            <h2 id="category-modal-title">إضافة تصنيف</h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="category-modal-close" aria-label="إغلاق">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="category-form" class="modal-body" novalidate>
+          <input type="hidden" id="cat-id" />
+          <div class="form-field">
+            <label for="cat-name" class="field-label">اسم التصنيف <span class="req">*</span></label>
+            <input type="text" id="cat-name" class="control-input" placeholder="مثال: الزيوت الطبيعية" required />
+          </div>
+          <div class="form-field">
+            <label for="cat-desc" class="field-label">وصف مختصر</label>
+            <textarea id="cat-desc" rows="2" class="control-textarea" placeholder="وصف مختصر للتصنيف..."></textarea>
+          </div>
+          <label class="switch-label" for="cat-visible">
+            <input type="checkbox" id="cat-visible" class="switch-input" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>ظاهر في الموقع</span>
+          </label>
+          <div class="form-feedback-error" id="category-form-error" role="alert" hidden></div>
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="check"></i>
+              <span>حفظ التصنيف</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="category-form-cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= PACK MODAL ================= -->
+    <div class="modal-backdrop" id="pack-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pack-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div class="modal-title-row">
+            <i data-lucide="gift"></i>
+            <h2 id="pack-modal-title">إضافة باقة</h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="pack-modal-close" aria-label="إغلاق">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="pack-form" class="modal-body" novalidate>
+          <input type="hidden" id="pack-id" />
+          <div class="form-field">
+            <label for="pack-name" class="field-label">اسم الباقة <span class="req">*</span></label>
+            <input type="text" id="pack-name" class="control-input" placeholder="مثال: باقة الفطور المغربي" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="pack-price" class="field-label">السعر (MAD)</label>
+              <input type="number" id="pack-price" class="control-input control-ltr tabular-nums" dir="ltr" min="0" placeholder="250" />
+              <label class="checkbox-inline">
+                <input type="checkbox" id="pack-price-on-request" />
+                <span>السعر عند الطلب (حسب الطلب)</span>
+              </label>
+            </div>
+            <div class="form-field">
+              <label for="pack-note" class="field-label">ملاحظة الباقة</label>
+              <input type="text" id="pack-note" class="control-input" placeholder="تواصل معنا لتأكيد التوفر والثمن" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">المنتجات المضمنة (منتجان على الأقل) <span class="req">*</span></span>
+            <div class="pack-products-checklist" id="pack-products-checklist"></div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="switch-label" for="pack-available">
+              <input type="checkbox" id="pack-available" class="switch-input" checked />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>متوفرة</span>
+            </label>
+            <label class="switch-label" for="pack-visible">
+              <input type="checkbox" id="pack-visible" class="switch-input" checked />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>ظاهرة في الموقع</span>
+            </label>
+          </div>
+
+          <div class="form-feedback-error" id="pack-form-error" role="alert" hidden></div>
+
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="check"></i>
+              <span>حفظ الباقة</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="pack-form-cancel">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= CONFIRMATION DIALOG (CUSTOM ACCESSIBLE MODAL) ================= -->
+    <div class="modal-backdrop" id="confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-dialog modal-dialog-xs">
+        <div class="modal-head modal-head-danger">
+          <div class="modal-title-row">
+            <i data-lucide="alert-triangle"></i>
+            <h2 id="confirm-modal-title">تأكيد الإجراء</h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="confirm-modal-close" aria-label="إغلاق">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="confirm-message" id="confirm-modal-message">هل أنت متأكد من المتابعة؟</p>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-danger" id="confirm-modal-accept">تأكيد</button>
+            <button type="button" class="btn btn-secondary" id="confirm-modal-cancel">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SUPABASE ADMIN AUTH GATE ================= -->
+    <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-gate-title">
+      <div class="auth-card">
+        <div class="auth-logo-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 42" fill="none">
+            <path d="M32 39C31 24 22 12 8 6C15 19 20 30 32 39Z" fill="#2E7D32" />
+            <path d="M32 39C33 24 42 12 56 6C49 19 44 30 32 39Z" fill="#C69232" />
+          </svg>
+        </div>
+        <h2 class="auth-title" id="auth-gate-title">دخول مدير متجر ELMEZYANY BIO</h2>
+
+        <!-- Session Verification Loader -->
+        <div class="auth-checking-box" id="auth-checking-box">
+          <p class="auth-desc">جاري التحقق من جلسة الدخول وصلاحيات الإدارة...</p>
+        </div>
+
+        <!-- Real Supabase Email / Password Login Form -->
+        <form id="auth-login-form" class="auth-login-form" hidden novalidate>
+          <p class="auth-desc">
+            سجّل الدخول بحساب المدير المعتمد في Supabase للوصول إلى إدارة المنتجات والتصنيفات والباقات.
+          </p>
+
+          <div class="form-field auth-form-field">
+            <label for="auth-email" class="field-label">البريد الإلكتروني للمدير</label>
+            <input
+              type="email"
+              id="auth-email"
+              class="control-input control-ltr"
+              dir="ltr"
+              placeholder="admin@elmezyanybio.com"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-field auth-form-field">
+            <label for="auth-password" class="field-label">كلمة المرور</label>
+            <input
+              type="password"
+              id="auth-password"
+              class="control-input control-ltr"
+              dir="ltr"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <div class="form-feedback-error" id="auth-error" role="alert" hidden></div>
+
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">
+              <i data-lucide="log-in"></i>
+              <span>تسجيل الدخول</span>
+            </button>
+            <a href="/" class="btn btn-secondary btn-full">
+              <i data-lucide="external-link"></i>
+              <span>الانتقال إلى واجهة المتجر</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= TOAST FEEDBACK ================= -->
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>
