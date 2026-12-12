@@ -1444,6 +1444,28 @@
       </div>
     </aside>
 
+    <!-- Sticky Floating Shopping Cart Bar (Hidden when empty or overlay open) -->
+    <div
+      class="sticky-cart-bar"
+      id="sticky-cart-bar"
+      role="region"
+      aria-label="سلة مشترياتك"
+      hidden
+    >
+      <div class="sticky-cart-info">
+        <span class="sticky-cart-icon-badge" aria-hidden="true">
+          <i data-lucide="shopping-basket" class="sticky-cart-icon"></i>
+        </span>
+        <div class="sticky-cart-text">
+          <span class="sticky-cart-title">سلة مشترياتك</span>
+          <span class="sticky-cart-meta tabular-nums" id="sticky-cart-meta"></span>
+        </div>
+      </div>
+      <button type="button" class="sticky-cart-btn" id="sticky-cart-open-btn">
+        عرض السلة
+      </button>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
 

@@ -5,7 +5,7 @@
    FAQ, Order Form Review, Privacy Consent & Optional Analytics
    ========================================================= */
 
-import { createIcons, ShieldUser } from 'lucide';
+import { createIcons, ShieldUser, ShoppingBasket } from 'lucide';
 import {
   DEFAULT_STORE_SETTINGS,
   FALLBACK_PRODUCT_IMAGE,
@@ -54,6 +54,7 @@ let activeModalProductId = null;
 let selectedModalVariant = '';
 let modalQty = 1;
 let toastTimer = null;
+let stickyCartHideTimer = null;
 let trackingScriptsInitialized = false;
 
 /* ---------------- Storage Helpers ---------------- */
@@ -344,6 +345,9 @@ const orderCartSummary = document.getElementById('order-cart-summary');
 const orderCartList = document.getElementById('order-cart-list');
 const openCartFromFormBtn = document.getElementById('open-cart-from-form');
 const footerStoreMeta = document.getElementById('footer-store-meta');
+const stickyCartBar = document.getElementById('sticky-cart-bar');
+const stickyCartMeta = document.getElementById('sticky-cart-meta');
+const stickyCartOpenBtn = document.getElementById('sticky-cart-open-btn');
 const toastBanner = document.getElementById('toast-banner');
 
 /* ---------------- Utility Helpers ---------------- */
@@ -413,13 +417,18 @@ function openExternalLink(url) {
   tempLink.remove();
 }
 
-function syncBodyScrollLock() {
-  const anyOverlayOpen =
+function hasAnyOverlayOpen() {
+  return Boolean(
     (productModal && !productModal.hidden) ||
-    (imageLightbox && !imageLightbox.hidden) ||
-    (privacyModal && !privacyModal.hidden) ||
-    (cartDrawer && !cartDrawer.hidden);
-  document.body.classList.toggle('modal-open', Boolean(anyOverlayOpen));
+      (imageLightbox && !imageLightbox.hidden) ||
+      (privacyModal && !privacyModal.hidden) ||
+      (cartDrawer && !cartDrawer.hidden)
+  );
+}
+
+function syncBodyScrollLock() {
+  document.body.classList.toggle('modal-open', hasAnyOverlayOpen());
+  syncStickyCartBar();
 }
 
 function buildWhatsAppUrl(lines) {
@@ -605,6 +614,7 @@ function renderSyncErrorState(message) {
   }
   if (catalogErrorState) catalogErrorState.hidden = false;
   if (packsErrorState) packsErrorState.hidden = false;
+  syncStickyCartBar();
 }
 
 /* ---------------- Dynamic Rendering (Categories, Products, Packs, Dropdown) ---------------- */
@@ -931,14 +941,23 @@ if (resetCatalogFiltersBtn) {
 }
 
 /* ---------------- Shopping Cart Logic ---------------- */
+function getActiveCartItems() {
+  if (!hasCatalogLoaded) return [];
+  return cart.filter((item) => {
+    const product = productsById[item.id];
+    return Boolean(product && product.isVisible && product.isAvailable);
+  });
+}
+
 function getTotalCartQty() {
-  return cart.reduce((sum, item) => sum + item.qty, 0);
+  return getActiveCartItems().reduce((sum, item) => sum + item.qty, 0);
 }
 
 function getCartConfirmedTotalMad() {
-  if (cart.length === 0) return null;
+  const activeCart = getActiveCartItems();
+  if (activeCart.length === 0) return null;
   let total = 0;
-  for (const item of cart) {
+  for (const item of activeCart) {
     const product = productsById[item.id];
     if (!product || typeof product.priceMad !== 'number') {
       return null;
@@ -946,6 +965,64 @@ function getCartConfirmedTotalMad() {
     total += product.priceMad * item.qty;
   }
   return total;
+}
+
+function formatStickyCartMeta(activeCart, confirmedTotal) {
+  const totalQty = activeCart.reduce((sum, item) => sum + item.qty, 0);
+  const distinctCount = activeCart.length;
+
+  let qtySummary = '';
+  if (distinctCount === 1) {
+    qtySummary = totalQty === 1 ? 'منتج واحد (1)' : `${totalQty} قطع`;
+  } else {
+    qtySummary = `${distinctCount} منتجات · ${totalQty} قطعة`;
+  }
+
+  if (confirmedTotal !== null) {
+    return `${qtySummary} · ${formatMadPrice(confirmedTotal)} درهم`;
+  }
+  return qtySummary;
+}
+
+function syncStickyCartBar() {
+  if (!stickyCartBar || !stickyCartMeta) return;
+  const activeCart = getActiveCartItems();
+  const shouldShow = activeCart.length > 0 && !hasAnyOverlayOpen();
+
+  clearTimeout(stickyCartHideTimer);
+
+  if (shouldShow) {
+    const confirmedTotal = getCartConfirmedTotalMad();
+    const metaText = formatStickyCartMeta(activeCart, confirmedTotal);
+    stickyCartMeta.textContent = metaText;
+    stickyCartBar.setAttribute('aria-label', `سلة مشترياتك — ${metaText}`);
+    if (stickyCartOpenBtn) {
+      stickyCartOpenBtn.setAttribute('aria-label', `عرض السلة (${metaText})`);
+    }
+    stickyCartBar.hidden = false;
+    document.body.classList.add('has-sticky-cart');
+    requestAnimationFrame(() => {
+      if (getActiveCartItems().length > 0 && !hasAnyOverlayOpen()) {
+        stickyCartBar.classList.add('is-visible');
+      }
+    });
+    return;
+  }
+
+  document.body.classList.remove('has-sticky-cart');
+  stickyCartBar.classList.remove('is-visible');
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || stickyCartBar.hidden) {
+    stickyCartBar.hidden = true;
+  } else {
+    stickyCartHideTimer = setTimeout(() => {
+      if (getActiveCartItems().length === 0 || hasAnyOverlayOpen()) {
+        stickyCartBar.hidden = true;
+      }
+    }, 240);
+  }
 }
 
 function addToCart(productId, qty = 1, variant = '') {
@@ -1017,14 +1094,13 @@ function clearCart() {
 }
 
 function renderCart() {
-  const activeCart = hasCatalogLoaded
-    ? cart.filter((item) => productsById[item.id] && productsById[item.id].isAvailable)
-    : [];
+  const activeCart = getActiveCartItems();
 
   const totalQty = activeCart.reduce((sum, item) => sum + item.qty, 0);
   if (cartBadge) cartBadge.textContent = String(totalQty);
   if (mobileBarCartBadge) mobileBarCartBadge.textContent = String(totalQty);
   if (cartTotalQtyEl) cartTotalQtyEl.textContent = String(totalQty);
+  syncStickyCartBar();
 
   const confirmedTotal = getCartConfirmedTotalMad();
   if (cartPriceStatusEl) {
@@ -1127,6 +1203,11 @@ function closeCartDrawer() {
 
 if (cartToggleBtn) cartToggleBtn.addEventListener('click', openCartDrawer);
 if (mobileBarCartBtn) mobileBarCartBtn.addEventListener('click', openCartDrawer);
+if (stickyCartBar) {
+  stickyCartBar.addEventListener('click', () => {
+    openCartDrawer();
+  });
+}
 if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartDrawer);
 if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
 if (openCartFromFormBtn) openCartFromFormBtn.addEventListener('click', openCartDrawer);
@@ -1595,9 +1676,7 @@ function syncOrderVariantField(product, preferredVariant = '') {
 
 function updateOrderLiveReview() {
   if (!orderLiveReview || !orderLiveReviewBody) return;
-  const activeCart = hasCatalogLoaded
-    ? cart.filter((item) => productsById[item.id] && productsById[item.id].isAvailable)
-    : [];
+  const activeCart = getActiveCartItems();
 
   const selectedProductVal = orderProductSelect ? orderProductSelect.value.trim() : '';
   const selectedVariantVal =
@@ -1916,7 +1995,7 @@ if (packsRetryBtn) {
 }
 
 /* ---------------- Initialize ---------------- */
-createIcons({ icons: { ShieldUser } });
+createIcons({ icons: { ShieldUser, ShoppingBasket } });
 renderVerifiedReviews();
 initRevealAnimations();
 initTrackingIfAllowed();
