@@ -5,6 +5,12 @@
    ========================================================= */
 
 import { assertSupabaseClient, isSupabaseConfigured } from './supabase-client.js';
+import {
+  getLocalAdminSession,
+  readLocalStore,
+  setLocalAdminSession,
+  writeLocalStore,
+} from '../local-catalog-fallback.js';
 
 export const PRODUCT_IMAGES_BUCKET = 'product-images';
 
@@ -239,9 +245,13 @@ export function createAdminRepository() {
   return {
     schema: SUPABASE_SCHEMA_BLUEPRINT,
     isConfigured: isSupabaseConfigured,
+    isDemoMode: !isSupabaseConfigured,
 
     /* ---------------- Authentication ---------------- */
     async getAuthenticatedAdmin() {
+      if (!isSupabaseConfigured) {
+        return getLocalAdminSession();
+      }
       const client = assertSupabaseClient();
       const { data, error } = await client.auth.getSession();
       if (error) {
@@ -267,6 +277,18 @@ export function createAdminRepository() {
         throw new Error('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
       }
 
+      if (!isSupabaseConfigured) {
+        const localProfile = {
+          userId: 'local-admin',
+          email: cleanEmail,
+          role: 'super_admin',
+          isActive: true,
+        };
+        setLocalAdminSession(localProfile);
+        recordActivity(`تم تسجيل دخول المدير محلياً (${localProfile.email})`);
+        return localProfile;
+      }
+
       const client = assertSupabaseClient();
       const { data, error } = await client.auth.signInWithPassword({
         email: cleanEmail,
@@ -288,6 +310,10 @@ export function createAdminRepository() {
     },
 
     async signOut() {
+      if (!isSupabaseConfigured) {
+        setLocalAdminSession(null);
+        return;
+      }
       const client = assertSupabaseClient();
       const { error } = await client.auth.signOut();
       if (error) {
@@ -308,6 +334,28 @@ export function createAdminRepository() {
 
     /* ---------------- Snapshot Read ---------------- */
     async getSnapshot() {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const itemsByPack = new Map();
+        (local.pack_items || []).forEach((item) => {
+          const list = itemsByPack.get(item.pack_id) || [];
+          list.push(item.product_id);
+          itemsByPack.set(item.pack_id, list);
+        });
+        return {
+          categories: [...(local.categories || [])]
+            .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+            .map(mapCategoryRow),
+          products: [...(local.products || [])]
+            .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0))
+            .map(mapProductRow),
+          packs: [...(local.packs || [])]
+            .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0))
+            .map((row) => mapPackRow(row, itemsByPack.get(row.id) || [])),
+          settings: mapSettingsRow(local.store_settings),
+          activityLog: structuredClone(activityLog),
+        };
+      }
       const client = assertSupabaseClient();
 
       const [catsRes, prodsRes, packsRes, packItemsRes, settingsRes] = await Promise.all([
@@ -360,6 +408,60 @@ export function createAdminRepository() {
 
       const cleanWeight = String(payload.weight || '').trim() || null;
       const cleanImage = String(payload.image || '').trim() || '/assets/images/product-honey.webp';
+
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const now = todayIso();
+        if (payload.id) {
+          const idx = local.products.findIndex((p) => p.id === payload.id);
+          if (idx === -1) throw new Error('تعذر العثور على المنتج المطلوب تعديله.');
+          const updated = {
+            ...local.products[idx],
+            name,
+            order_value: name,
+            category_slug: category,
+            description: desc,
+            price_mad: priceMad,
+            weight_label: cleanWeight,
+            image_path: cleanImage,
+            image_alt: name,
+            is_available: Boolean(payload.isAvailable),
+            is_visible: Boolean(payload.isVisible),
+            updated_at: now,
+          };
+          local.products[idx] = updated;
+          writeLocalStore(local);
+          recordActivity(`تم تحديث المنتج "${name}" محلياً`);
+          return mapProductRow(updated);
+        }
+        const created = {
+          id: makeSlugId('prod-id', name),
+          slug: makeSlugId('prod', name),
+          name,
+          order_value: name,
+          category_slug: category,
+          description: desc,
+          price_mad: priceMad,
+          previous_price_mad: null,
+          weight_label: cleanWeight,
+          packaging_ref: null,
+          ingredients: null,
+          availability_status: null,
+          featured_in_all: false,
+          is_sensitive_interest: false,
+          image_path: cleanImage,
+          image_alt: name,
+          is_available: Boolean(payload.isAvailable),
+          is_visible: Boolean(payload.isVisible),
+          display_order: 0,
+          updated_at: now,
+        };
+        local.products.unshift(created);
+        writeLocalStore(local);
+        recordActivity(`تمت إضافة المنتج "${name}" محلياً`);
+        return mapProductRow(created);
+      }
+
       const client = assertSupabaseClient();
 
       if (payload.id) {
@@ -411,6 +513,26 @@ export function createAdminRepository() {
     },
 
     async duplicateProduct(productId) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const src = local.products.find((p) => p.id === productId);
+        if (!src) throw new Error('تعذر العثور على المنتج المراد نسخه.');
+        const copyName = `نسخة من ${src.name}`;
+        const copy = {
+          ...src,
+          id: makeSlugId('prod-id', src.slug),
+          slug: makeSlugId('copy', src.slug),
+          name: copyName,
+          order_value: copyName,
+          image_alt: copyName,
+          featured_in_all: false,
+          updated_at: todayIso(),
+        };
+        local.products.unshift(copy);
+        writeLocalStore(local);
+        recordActivity(`تم نسخ المنتج "${src.name}"`);
+        return mapProductRow(copy);
+      }
       const client = assertSupabaseClient();
       const { data: src, error: fetchError } = await client
         .from('products')
@@ -454,6 +576,16 @@ export function createAdminRepository() {
     },
 
     async deleteProduct(productId) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const idx = local.products.findIndex((p) => p.id === productId);
+        if (idx === -1) throw new Error('تعذر العثور على المنتج.');
+        const [removed] = local.products.splice(idx, 1);
+        local.pack_items = (local.pack_items || []).filter((pi) => pi.product_id !== productId);
+        writeLocalStore(local);
+        recordActivity(`تم حذف المنتج "${removed.name}"`);
+        return mapProductRow(removed);
+      }
       const client = assertSupabaseClient();
       const { data, error } = await client
         .from('products')
@@ -468,6 +600,16 @@ export function createAdminRepository() {
     },
 
     async toggleProductVisibility(productId, currentValue) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const item = local.products.find((p) => p.id === productId);
+        if (!item) throw new Error('تعذر العثور على المنتج.');
+        item.is_visible = !currentValue;
+        item.updated_at = todayIso();
+        writeLocalStore(local);
+        recordActivity(`${item.is_visible ? 'إظهار' : 'إخفاء'} المنتج "${item.name}"`);
+        return mapProductRow(item);
+      }
       const client = assertSupabaseClient();
       const nextValue = !currentValue;
       const { data, error } = await client
@@ -483,6 +625,16 @@ export function createAdminRepository() {
     },
 
     async toggleProductAvailability(productId, currentValue) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const item = local.products.find((p) => p.id === productId);
+        if (!item) throw new Error('تعذر العثور على المنتج.');
+        item.is_available = !currentValue;
+        item.updated_at = todayIso();
+        writeLocalStore(local);
+        recordActivity(`تحديث توفر "${item.name}" إلى ${item.is_available ? 'متوفر' : 'غير متوفر'}`);
+        return mapProductRow(item);
+      }
       const client = assertSupabaseClient();
       const nextValue = !currentValue;
       const { data, error } = await client
@@ -502,6 +654,36 @@ export function createAdminRepository() {
       const name = String(payload.name || '').trim();
       const description = String(payload.description || '').trim() || null;
       if (!name) throw new Error('يرجى إدخال اسم التصنيف.');
+
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const now = todayIso();
+        if (payload.id) {
+          const cat = local.categories.find((c) => c.id === payload.id);
+          if (!cat) throw new Error('تعذر العثور على التصنيف.');
+          cat.name = name;
+          cat.description = description;
+          cat.is_visible = Boolean(payload.isVisible);
+          cat.updated_at = now;
+          writeLocalStore(local);
+          recordActivity(`تم تعديل التصنيف "${name}"`);
+          return mapCategoryRow(cat);
+        }
+        const maxOrder = local.categories.reduce((m, c) => Math.max(m, Number(c.sort_order || 0)), 0);
+        const created = {
+          id: makeSlugId('cat-id', name),
+          slug: makeSlugId('cat', name),
+          name,
+          description,
+          is_visible: Boolean(payload.isVisible),
+          sort_order: maxOrder + 1,
+          updated_at: now,
+        };
+        local.categories.push(created);
+        writeLocalStore(local);
+        recordActivity(`تمت إضافة تصنيف "${name}"`);
+        return mapCategoryRow(created);
+      }
 
       const client = assertSupabaseClient();
 
@@ -548,6 +730,16 @@ export function createAdminRepository() {
     },
 
     async toggleCategoryVisibility(categoryId, currentValue) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const cat = local.categories.find((c) => c.id === categoryId);
+        if (!cat) throw new Error('تعذر العثور على التصنيف.');
+        cat.is_visible = !currentValue;
+        cat.updated_at = todayIso();
+        writeLocalStore(local);
+        recordActivity(`${cat.is_visible ? 'إظهار' : 'إخفاء'} تصنيف "${cat.name}"`);
+        return mapCategoryRow(cat);
+      }
       const client = assertSupabaseClient();
       const { data, error } = await client
         .from('categories')
@@ -562,6 +754,19 @@ export function createAdminRepository() {
     },
 
     async deleteCategory(categoryId) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const cat = local.categories.find((c) => c.id === categoryId);
+        if (!cat) throw new Error('تعذر العثور على التصنيف.');
+        const hasProducts = local.products.some((p) => p.category_slug === cat.slug);
+        if (hasProducts) {
+          throw new Error('لا يمكن حذف هذا التصنيف لأنه يحتوي على منتجات حالية. يرجى نقل المنتجات أو حذفها أولاً.');
+        }
+        local.categories = local.categories.filter((c) => c.id !== categoryId);
+        writeLocalStore(local);
+        recordActivity(`تم حذف التصنيف "${cat.name}"`);
+        return mapCategoryRow(cat);
+      }
       const client = assertSupabaseClient();
       const { data, error } = await client
         .from('categories')
@@ -597,6 +802,56 @@ export function createAdminRepository() {
 
       if (priceMad !== null && (Number.isNaN(priceMad) || priceMad < 0)) {
         throw new Error('يرجى إدخال سعر صحيح للباقة أو اختيار السعر عند الطلب.');
+      }
+
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const now = todayIso();
+        if (payload.id) {
+          const pack = local.packs.find((pk) => pk.id === payload.id);
+          if (!pack) throw new Error('تعذر العثور على الباقة.');
+          pack.name = name;
+          pack.note = note;
+          pack.price_mad = priceMad;
+          pack.is_available = Boolean(payload.isAvailable);
+          pack.is_visible = Boolean(payload.isVisible);
+          pack.updated_at = now;
+          local.pack_items = (local.pack_items || []).filter((pi) => pi.pack_id !== payload.id);
+          productIds.forEach((pid, idx) => {
+            local.pack_items.push({
+              id: makeSlugId('pi', String(idx + 1)),
+              pack_id: payload.id,
+              product_id: pid,
+              sort_order: idx + 1,
+            });
+          });
+          writeLocalStore(local);
+          recordActivity(`تم تعديل الباقة "${name}"`);
+          return mapPackRow(pack, productIds);
+        }
+        const createdPack = {
+          id: makeSlugId('pack-id', name),
+          slug: makeSlugId('pack', name),
+          name,
+          note,
+          price_mad: priceMad,
+          is_available: Boolean(payload.isAvailable),
+          is_visible: Boolean(payload.isVisible),
+          display_order: 0,
+          updated_at: now,
+        };
+        local.packs.unshift(createdPack);
+        productIds.forEach((pid, idx) => {
+          local.pack_items.push({
+            id: makeSlugId('pi', String(idx + 1)),
+            pack_id: createdPack.id,
+            product_id: pid,
+            sort_order: idx + 1,
+          });
+        });
+        writeLocalStore(local);
+        recordActivity(`تمت إضافة باقة جديدة "${name}"`);
+        return mapPackRow(createdPack, productIds);
       }
 
       const client = assertSupabaseClient();
@@ -664,6 +919,16 @@ export function createAdminRepository() {
     },
 
     async togglePackVisibility(packId, currentValue) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const pack = local.packs.find((pk) => pk.id === packId);
+        if (!pack) throw new Error('تعذر العثور على الباقة.');
+        pack.is_visible = !currentValue;
+        pack.updated_at = todayIso();
+        writeLocalStore(local);
+        recordActivity(`${pack.is_visible ? 'إظهار' : 'إخفاء'} الباقة "${pack.name}"`);
+        return mapPackRow(pack);
+      }
       const client = assertSupabaseClient();
       const { data, error } = await client
         .from('packs')
@@ -678,6 +943,16 @@ export function createAdminRepository() {
     },
 
     async deletePack(packId) {
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        const idx = local.packs.findIndex((pk) => pk.id === packId);
+        if (idx === -1) throw new Error('تعذر العثور على الباقة.');
+        const [removed] = local.packs.splice(idx, 1);
+        local.pack_items = (local.pack_items || []).filter((pi) => pi.pack_id !== packId);
+        writeLocalStore(local);
+        recordActivity(`تم حذف الباقة "${removed.name}"`);
+        return mapPackRow(removed);
+      }
       const client = assertSupabaseClient();
       const { data, error } = await client
         .from('packs')
@@ -706,6 +981,27 @@ export function createAdminRepository() {
       }
       if (!phone || phone.length < 9) {
         throw new Error('يرجى إدخال رقم الهاتف للعرض.');
+      }
+
+      if (!isSupabaseConfigured) {
+        const local = readLocalStore();
+        local.store_settings = {
+          ...local.store_settings,
+          id: 1,
+          store_name_ar: storeNameAr,
+          store_name_en: storeNameEn,
+          whatsapp_number: whatsapp,
+          display_phone: phone,
+          working_hours: String(nextSettings.workingHours || '').trim() || null,
+          city: String(nextSettings.city || '').trim() || null,
+          instagram_url: String(nextSettings.instagramUrl || '').trim() || null,
+          facebook_url: String(nextSettings.facebookUrl || '').trim() || null,
+          tiktok_url: String(nextSettings.tiktokUrl || '').trim() || null,
+          updated_at: todayIso(),
+        };
+        writeLocalStore(local);
+        recordActivity('تم تحديث إعدادات المتجر محلياً');
+        return mapSettingsRow(local.store_settings);
       }
 
       const client = assertSupabaseClient();
@@ -747,6 +1043,17 @@ export function createAdminRepository() {
       const maxBytes = 5 * 1024 * 1024;
       if (file.size > maxBytes) {
         throw new Error('حجم الصورة يتجاوز الحد الأقصى المسموح به (5 ميغابايت).');
+      }
+
+      if (!isSupabaseConfigured) {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('تعذر قراءة ملف الصورة محلياً.'));
+          reader.readAsDataURL(file);
+        });
+        recordActivity('تم تحميل صورة منتج محلياً');
+        return dataUrl;
       }
 
       const normalizedMime = file.type === 'image/jpg' ? 'image/jpeg' : file.type;

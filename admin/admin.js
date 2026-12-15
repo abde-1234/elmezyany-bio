@@ -1472,11 +1472,19 @@ document.addEventListener(
 /* ---------------- Initialize Dashboard with Live Auth ---------------- */
 async function bootstrapAdmin() {
   refreshLucideIcons();
-  if (!repo.isConfigured) {
+  if (!repo.isConfigured && !repo.isDemoMode) {
     showAuthLogin(
       'لم يتم العثور على إعدادات Supabase (VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY) في ملف .env.local.'
     );
     return;
+  }
+
+  if (repo.isDemoMode) {
+    const authDescEl = authLoginForm?.querySelector('.auth-desc');
+    if (authDescEl) {
+      authDescEl.textContent =
+        'وضع المعاينة المحلية (بدون اتصال Supabase): يمكنك تسجيل الدخول بأي بريد إلكتروني وكلمة مرور لإدارة الكتالوج محلياً.';
+    }
   }
 
   repo.onAuthStateChange((event) => {

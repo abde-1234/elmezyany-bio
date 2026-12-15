@@ -460,9 +460,33 @@ function applyStoreSettings(settings) {
   SITE_CONFIG.displayPhone = safe.displayPhone;
   SITE_CONFIG.workingHours = safe.workingHours || '';
   SITE_CONFIG.city = safe.city || '';
+  SITE_CONFIG.canonicalBaseUrl = safe.canonicalUrl || DEFAULT_STORE_SETTINGS.canonicalUrl;
   SITE_CONFIG.instagramUrl = safe.instagramUrl || DEFAULT_STORE_SETTINGS.instagramUrl;
   SITE_CONFIG.facebookUrl = safe.facebookUrl || DEFAULT_STORE_SETTINGS.facebookUrl;
   SITE_CONFIG.tiktokUrl = safe.tiktokUrl || DEFAULT_STORE_SETTINGS.tiktokUrl;
+
+  const jsonLdScript = document.getElementById('structured-data-graph');
+  if (jsonLdScript && jsonLdScript.textContent) {
+    try {
+      const parsed = JSON.parse(jsonLdScript.textContent);
+      if (Array.isArray(parsed['@graph'])) {
+        const org = parsed['@graph'].find((node) => node['@type'] === 'Organization');
+        if (org) {
+          const intlPhone = `+${SITE_CONFIG.whatsappNumber}`;
+          org.telephone = intlPhone;
+          if (org.contactPoint) org.contactPoint.telephone = intlPhone;
+          org.sameAs = [
+            SITE_CONFIG.instagramUrl,
+            SITE_CONFIG.facebookUrl,
+            SITE_CONFIG.tiktokUrl,
+          ].filter(Boolean);
+          jsonLdScript.textContent = JSON.stringify(parsed);
+        }
+      }
+    } catch {
+      // Keep initial static JSON-LD intact on parse failure
+    }
+  }
 
   const waBaseHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
   document.querySelectorAll('[data-wa-link]').forEach((el) => {
@@ -693,7 +717,7 @@ function syncCatalogAndDropdownFromLiveData() {
               </button>
             </div>
             <div class="product-media">
-              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt || product.name)}" loading="lazy" width="400" height="400" referrerpolicy="no-referrer" />
+              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.alt || product.name)}" loading="lazy" decoding="async" width="400" height="400" referrerpolicy="no-referrer" />
             </div>
           </article>
         `;
@@ -749,7 +773,7 @@ function renderDynamicPacks() {
       const thumbsHtml = (thumbs.length > 0 ? thumbs : [{ image: FALLBACK_PRODUCT_IMAGE }])
         .map(
           (item) =>
-            `<img src="${escapeHtml(item.image || FALLBACK_PRODUCT_IMAGE)}" alt="" class="pack-thumb" loading="lazy" width="120" height="120" referrerpolicy="no-referrer" />`
+            `<img src="${escapeHtml(item.image || FALLBACK_PRODUCT_IMAGE)}" alt="" class="pack-thumb" loading="lazy" decoding="async" width="120" height="120" referrerpolicy="no-referrer" />`
         )
         .join('');
 
@@ -1940,6 +1964,37 @@ function initRevealAnimations() {
   revealEls.forEach((el) => observer.observe(el));
 }
 
+/* ---------------- Optional Deep-Link Query Support ---------------- */
+let initialUrlHandled = false;
+
+function applyInitialUrlSelection() {
+  if (initialUrlHandled) return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const catParam = (params.get('category') || '').trim();
+    if (catParam && catalogCategories.some((c) => c.slug === catParam)) {
+      activeCategory = catParam;
+      isAllCategoryExpanded = false;
+    }
+  } catch {
+    // Ignore malformed query strings
+  }
+}
+
+function openInitialProductFromUrl() {
+  if (initialUrlHandled) return;
+  initialUrlHandled = true;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const prodParam = (params.get('product') || '').trim();
+    if (prodParam && productsById[prodParam]) {
+      openProductModal(prodParam);
+    }
+  } catch {
+    // Ignore malformed query strings
+  }
+}
+
 /* ---------------- Live Supabase Sync Boot ---------------- */
 async function syncStorefrontFromSupabase({ showSkeleton = false } = {}) {
   if (showSkeleton) {
@@ -1962,12 +2017,14 @@ async function syncStorefrontFromSupabase({ showSkeleton = false } = {}) {
 
     applyStoreSettings(data.settings);
     reconcileCartWithLiveCatalog();
+    applyInitialUrlSelection();
     renderCategoryTabs();
     syncCatalogAndDropdownFromLiveData();
     applyCatalogFilters();
     renderDynamicPacks();
     renderCart();
     updateOrderLiveReview();
+    openInitialProductFromUrl();
   } catch (err) {
     hasCatalogLoaded = false;
     catalogCategories = [];

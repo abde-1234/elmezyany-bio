@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elmezyany-bio-murex.vercel.app/sitemap.xml
+Sitemap: https://www.elmezyanybio.com/sitemap.xml

@@ -538,7 +538,7 @@ VALUES (
   '0666634676',
   'من 7:30 صباحًا إلى 12:00 ليلاً',
   'الجديدة / تارودانت، المغرب',
-  'https://elmezyany-bio-murex.vercel.app',
+  'https://www.elmezyanybio.com',
   'https://www.instagram.com/elmezyanybio/',
   'https://www.facebook.com/elmezyanybio/',
   'https://www.tiktok.com/@elmezyanybio'

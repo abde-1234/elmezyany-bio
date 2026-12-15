@@ -5,6 +5,7 @@
    ========================================================= */
 
 import { createClient } from '@supabase/supabase-js';
+import { readLocalStore } from './local-catalog-fallback.js';
 
 export const FALLBACK_PRODUCT_IMAGE = '/assets/images/product-honey.webp';
 
@@ -15,7 +16,7 @@ export const DEFAULT_STORE_SETTINGS = {
   displayPhone: '0666634676',
   workingHours: 'من 7:30 صباحًا إلى 12:00 ليلاً',
   city: 'الجديدة / تارودانت، المغرب',
-  canonicalUrl: 'https://elmezyany-bio-murex.vercel.app',
+  canonicalUrl: 'https://www.elmezyanybio.com',
   instagramUrl: 'https://www.instagram.com/elmezyanybio/',
   facebookUrl: 'https://www.facebook.com/elmezyanybio/',
   tiktokUrl: 'https://www.tiktok.com/@elmezyanybio',
@@ -157,9 +158,57 @@ function mapSettingsRow(row) {
   };
 }
 
+function buildPublicStorefrontResult({
+  categoriesRows,
+  productsRows,
+  packsRows,
+  packItemsRows,
+  settingsRow,
+}) {
+  const categories = (categoriesRows || [])
+    .map(mapCategoryRow)
+    .filter((cat) => cat.isVisible && cat.slug);
+
+  const visibleCategorySlugs = new Set(categories.map((cat) => cat.slug));
+  const categoryNameMap = new Map(categories.map((cat) => [cat.slug, cat.name]));
+
+  const products = (productsRows || [])
+    .filter((row) => Boolean(row.is_visible) && visibleCategorySlugs.has(String(row.category_slug || '').trim()))
+    .map((row) => mapProductRow(row, categoryNameMap));
+
+  const productsByDbId = Object.fromEntries(products.map((p) => [p.dbId, p]));
+
+  const itemsByPackId = new Map();
+  (packItemsRows || []).forEach((item) => {
+    const list = itemsByPackId.get(item.pack_id) || [];
+    list.push(item.product_id);
+    itemsByPackId.set(item.pack_id, list);
+  });
+
+  const packs = (packsRows || [])
+    .filter((row) => Boolean(row.is_visible))
+    .map((row) => mapPackRow(row, itemsByPackId, productsByDbId));
+
+  const settings = mapSettingsRow(settingsRow);
+
+  return {
+    categories,
+    products,
+    packs,
+    settings,
+  };
+}
+
 export async function fetchPublicStorefrontData() {
   if (!publicSupabase) {
-    throw new Error('إعدادات الاتصال بقاعدة البيانات غير متوفرة حالياً.');
+    const local = readLocalStore();
+    return buildPublicStorefrontResult({
+      categoriesRows: [...local.categories].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)),
+      productsRows: [...local.products].sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0)),
+      packsRows: [...local.packs].sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0)),
+      packItemsRows: [...local.pack_items].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)),
+      settingsRow: local.store_settings,
+    });
   }
 
   const [catsRes, prodsRes, packsRes, packItemsRes, settingsRes] = await Promise.all([
@@ -207,36 +256,11 @@ export async function fetchPublicStorefrontData() {
     throw new Error(firstErr?.message || 'تعذر تحميل بيانات المتجر من الخادم.');
   }
 
-  const categories = (catsRes.data || [])
-    .map(mapCategoryRow)
-    .filter((cat) => cat.isVisible && cat.slug);
-
-  const visibleCategorySlugs = new Set(categories.map((cat) => cat.slug));
-  const categoryNameMap = new Map(categories.map((cat) => [cat.slug, cat.name]));
-
-  const products = (prodsRes.data || [])
-    .filter((row) => Boolean(row.is_visible) && visibleCategorySlugs.has(String(row.category_slug || '').trim()))
-    .map((row) => mapProductRow(row, categoryNameMap));
-
-  const productsByDbId = Object.fromEntries(products.map((p) => [p.dbId, p]));
-
-  const itemsByPackId = new Map();
-  (packItemsRes.data || []).forEach((item) => {
-    const list = itemsByPackId.get(item.pack_id) || [];
-    list.push(item.product_id);
-    itemsByPackId.set(item.pack_id, list);
+  return buildPublicStorefrontResult({
+    categoriesRows: catsRes.data,
+    productsRows: prodsRes.data,
+    packsRows: packsRes.data,
+    packItemsRows: packItemsRes.data,
+    settingsRow: settingsRes.data,
   });
-
-  const packs = (packsRes.data || [])
-    .filter((row) => Boolean(row.is_visible))
-    .map((row) => mapPackRow(row, itemsByPackId, productsByDbId));
-
-  const settings = mapSettingsRow(settingsRes.data);
-
-  return {
-    categories,
-    products,
-    packs,
-    settings,
-  };
 }
